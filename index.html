@@ -2,8 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>探索者名鑑</title>
-<meta name="robots" content="noindex">
+<title>そにのすばこ</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <style>
@@ -132,7 +131,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 }
 @media(max-width:480px){.st{grid-template-columns:1fr}.vit{grid-template-columns:1fr 1fr;gap:6px 18px}.sk{grid-template-columns:1fr 1fr}.top h1{font-size:17px}.top .pill{padding:4px 12px}.top .w{display:none}}
 </style>
-<header class="top"><h1>探索者名鑑</h1><nav class="nav" id="nav" aria-label="ページ"><a href="#top">探索者</a><a href="#birthday">誕生日</a><a href="#motif">モチーフ</a></nav><button class="pill ln" id="bEdit">編集</button><button class="pill go" id="bAdd"><span class="w">探索者を</span>追加</button></header>
+<header class="top"><h1>そにのすばこ</h1><nav class="nav" id="nav" aria-label="ページ"><a href="#top">探索者</a><a href="#birthday">誕生日</a><a href="#motif">モチーフ</a></nav><button class="pill ln" id="bEdit">編集</button><button class="pill go" id="bAdd"><span class="w">探索者を</span>追加</button></header>
 <main class="app" id="app">
  <section class="scene" id="scene" aria-live="polite">
   <div class="bg"><i class="floor"></i><i class="slab"></i><i class="cut"></i><i class="corner"></i></div>
@@ -727,7 +726,7 @@ ${[['arts','魔導書・呪文・アーティファクト'],['enc','遭遇した
 <div id="lns" style="display:grid;gap:12px">${D.lines.map((l,i)=>`<div class="lrow"><div class="wd"><label class="f">セリフ<textarea id="lt${i}" data-lt="${i}" rows="2">${esc(l.t)}</textarea></label><button class="x" data-rml="${i}">消す</button></div>${lnFace(l)}<div style="display:grid;gap:8px"><label class="f">表情<select id="li${i}" data-li="${i}"><option value="">表示中の立ち絵のまま</option>${D.imgs.map((m,k)=>`<option value="${esc(ik(m))}"${l.i===ik(m)?' selected':''}>${esc(m.l||'差分'+(k+1))}</option>`).join('')}</select></label><button class="pill dk" data-lf="${i}">表情の画像を追加</button></div></div>`).join('')}</div>
 <div class="row"><button class="pill ln" id="addL">セリフを追加</button><input type="file" id="lnf" accept="image/png,image/jpeg,image/webp,image/gif" hidden><span id="lmm" role="status"></span></div>
 <h3>鍵つきメモ</h3><p>秘匿などを、パスワードを知っている人だけが読めるメモにできます。中身は暗号化して保存します。<b>見出しは誰にでも見えます。パスワードを忘れると、中身は誰にも戻せません。</b></p>
-${D.sec.map((x,i)=>{const o=SX.get(x.id);return`<div class="lkE"><label class="f">見出し<input id="kt${i}" data-kt="${i}" value="${esc(x.t)}" placeholder="HO4 秘匿 など"></label>${o?`<label class="f">パスワード（8文字以上）<input id="kp${i}" data-kp="${i}" value="${esc(o.pw)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="f">中身<textarea id="kx${i}" data-kx="${i}" rows="6">${esc(o.tx)}</textarea></label>`:`<label class="f">今のパスワード<input id="ko${i}" type="password" autocomplete="off" autocapitalize="off"></label><div><button class="pill dk" data-ko="${i}">開いて編集</button></div>`}<div class="row"><button class="x" data-kd="${i}">このメモを消す</button><span id="km${i}" role="status" style="font-size:14px;font-weight:700"></span></div></div>`}).join('')}
+${D.sec.map((x,i)=>{const o=SX.get(x.id);return`<div class="lkE"><label class="f">見出し<input id="kt${i}" data-kt="${i}" value="${esc(x.t)}" placeholder="HO4 秘匿 など"></label>${o?`<label class="f">パスワード（何文字でも。長いほど破られにくくなります）<input id="kp${i}" data-kp="${i}" value="${esc(o.pw)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="f">中身<textarea id="kx${i}" data-kx="${i}" rows="6">${esc(o.tx)}</textarea></label>`:`<label class="f">今のパスワード<input id="ko${i}" type="password" autocomplete="off" autocapitalize="off"></label><div><button class="pill dk" data-ko="${i}">開いて編集</button></div>`}<div class="row"><button class="x" data-kd="${i}">このメモを消す</button><span id="km${i}" role="status" style="font-size:14px;font-weight:700"></span></div></div>`}).join('')}
 <div class="row"><button class="pill ln" id="addK">鍵つきメモを追加</button>${D.memo&&cutSpoil(D.memo)[1]?'<button class="pill ln" id="mvK">メモの秘匿部分をここへ移す</button>':''}</div>
 <h3>BGM</h3><p>紹介ページの立ち絵の右上に再生ボタンが出ます。MP3・M4A・WAVなどの音声か、MP4の動画を1曲登録できます（20MBまで）。</p>
 ${D.bgm?`<label class="f">曲名<input id="e_bg" value="${esc(D.bgm.name)}"></label>${bNew?`<audio controls src="${bNew}" style="width:100%"></audio>`:''}`:''}
@@ -788,7 +787,7 @@ $('ed').onclick=async e=>{const t=e.target,d=t.dataset;
   if(D.moT?.trim()&&!tpl(D.moT)){$('eMsg').innerHTML='<div class="msg er">モチーフの欄は「【モチーフ】」「【誕生花】」の見出しを付けて書いてください。</div>';$('e_mo').focus();return}
   delete D.moT;D.lines=D.lines.filter(l=>l.t.trim());for(const l of D.lines)if(l.i&&!D.imgs.some(m=>ik(m)===l.i))l.i='';
   D.scenarios=D.scenarios.filter(s=>s.t.trim()||s.m.trim());D.url=iaUrl(D.url)||'';t.disabled=true;t.textContent='保存しています…';
-  try{const keep=[];for(const[i,x]of D.sec.entries()){const o=SX.get(x.id);if(o){if(!o.tx.trim()&&!x.d)continue;if(o.pw.length<8){const e=Error('鍵つきメモのパスワードは8文字以上にしてください。');e.f='kp'+i;throw e}if(o.tx!==o.o||o.pw!==o.op||!x.d)Object.assign(x,await lock(o.tx,o.pw))}if(x.d)keep.push(x)}D.sec=keep}
+  try{const keep=[];for(const[i,x]of D.sec.entries()){const o=SX.get(x.id);if(o){if(!o.tx.trim()&&!x.d)continue;if(!o.pw){const e=Error('鍵つきメモのパスワードを入れてください。');e.f='kp'+i;throw e}if(o.tx!==o.o||o.pw!==o.op||!x.d)Object.assign(x,await lock(o.tx,o.pw))}if(x.d)keep.push(x)}D.sec=keep}
   catch(x){t.disabled=false;t.textContent='保存する';$('eMsg').innerHTML=`<div class="msg er">${esc(x.message)}</div>`;if(x.f)$(x.f).focus();return}
   const ob=all.find(c=>c.id===D.id)?.bgm;
   try{await put(D);if(ob?.id&&ob.id!==D.bgm?.id&&assets&&!all.some(c=>c.bgm?.id===ob.id))assets.delete(ob.id).catch(()=>{});D=null;$('dEd').close()}catch(x){t.disabled=false;t.textContent='保存する';$('eMsg').innerHTML=`<div class="msg er">保存できませんでした。${esc(x.message||'')}</div>`}}
