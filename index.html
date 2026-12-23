@@ -513,6 +513,9 @@ async function put(c){c=copy(c);c.at=Date.now();if(db)await db.doc('chars/'+c.id
 async function del(id){if(db)await db.doc('chars/'+id).delete();all=all.filter(c=>c.id!==id);if(!db)saveLocal();cur=null;draw(true)}
 const WAIT={id:'sample',sample:1,name:'読み込み中…',imgs:[],stats:{},vit:{},skills:[]};
 const list=()=>(all.length?all:[PUB?WAIT:SAMPLE]).slice().sort((a,b)=>(a.made||0)-(b.made||0));
+/* 絞り込みの並び。HOは番号順（全角・丸数字も同じ扱い）、その後ろは五十音順 */
+const hoN=g=>{const m=g.normalize('NFKC').match(/HO\s*[:：.\-]?\s*(\d+)/i);return m?+m[1]:Infinity},jaC=new Intl.Collator('ja',{numeric:true});
+const groups=()=>[...new Set(list().map(x=>x.group||'').filter(Boolean))].sort((a,b)=>{const x=hoN(a),y=hoN(b);return x===y?jaC.compare(a,b):x-y});
 const shown=()=>{const l=list(),f=grp?l.filter(c=>(c.group||'')===grp):l;return f.length?f:l};
 const now=()=>{const l=shown();return l.find(c=>c.id===cur)||l[0]};
 
@@ -583,7 +586,7 @@ function draw(anim_){
  const u=iaUrl(c.url);$('meta').innerHTML=(c.job?`<span>${esc(c.job)}</span>`:'')+(bd(c)?`<span>${bd(c).join('/')} 生まれ</span>`:'')+(c.pl?`<span>PL：${esc(c.pl)}</span>`:'')+`<span class="k">${c.edition==='7'?'7版':'6版'}</span>`+(u?`<a href="${u}" target="_blank" rel="noopener">いあきゃら</a>`:'');
  drawArt(c);drawBody(c,anim_);
  $('strip').innerHTML=l.map(x=>`<button data-c="${esc(x.id)}" aria-current="${x.id===c.id}" aria-label="${esc(x.name)}">${face(x)}</button>`).join('');
- const gs=[...new Set(list().map(x=>x.group||'').filter(Boolean))];
+ const gs=groups();
  $('rail').innerHTML=[['','全員',list().length],...gs.map(g=>[g,g,list().filter(x=>x.group===g).length])].map(([k,t,n])=>`<button data-g="${esc(k)}" aria-pressed="${grp===k}"><b>${n}</b>${esc(t)}</button>`).join('');
  $('bEdit').hidden=ro()||!!c.sample||page()!=='top';$('bSt').hidden=ro()||!!c.sample;$('bAdd').hidden=ro();drawCal();drawMot();bgm(c);
  const e=$('strip').querySelector('[aria-current=true]');if(e)$('strip').scrollLeft=e.offsetLeft-$('strip').clientWidth/2+46;
@@ -767,7 +770,7 @@ const oldB=n=>(D.skills||[]).find(k=>k.n===n)?.b;
 const skT=()=>(D.skills||[]).map(k=>k.n+' '+k.v).join('\n');
 function openEd(c){bNew='';D=copy(c);D.imgs||=[];D.lines||=[];D.sec||=[];SX.clear();D.scenarios||=[];D.stats||={};D.vit||={};edDraw();if(!$('dEd').open)$('dEd').showModal();$('ed').scrollTop=0}
 function edDraw(){$('ed').innerHTML=`${ghOn?'<div class="msg">保存した内容は誰でも見られます。秘匿は「鍵つきメモ」に書いてください。</div>':''}
-<div class="g2">${F('name','名前')}${F('ruby','ふりがな')}${F('job','職業・肩書き')}${F('group','所属・HOなど（絞り込み用）','list="gl"')}${F('pl','PL')}${F('roman','英字表記（空欄なら自動）')}<label class="f">誕生月<select id="e_bm" data-b="0">${opt(12,+(D.bday||'').split('-')[0],'月')}</select></label><label class="f">誕生日<select id="e_bd" data-b="1">${opt(31,+(D.bday||'').split('-')[1],'日')}</select></label></div><datalist id="gl">${[...new Set(all.map(c=>c.group).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join('')}</datalist>
+<div class="g2">${F('name','名前')}${F('ruby','ふりがな')}${F('job','職業・肩書き')}${F('group','所属・HOなど（絞り込み用）','list="gl"')}${F('pl','PL')}${F('roman','英字表記（空欄なら自動）')}<label class="f">誕生月<select id="e_bm" data-b="0">${opt(12,+(D.bday||'').split('-')[0],'月')}</select></label><label class="f">誕生日<select id="e_bd" data-b="1">${opt(31,+(D.bday||'').split('-')[1],'日')}</select></label></div><datalist id="gl">${groups().map(g=>`<option value="${esc(g)}">`).join('')}</datalist>
 ${A('quote','紹介文のセリフ（いつも表示）',2)}${A('profile','プロフィール',6)}<label class="f">モチーフと誕生花（テンプレをそのまま貼り付け）<textarea id="e_mo" rows="6">${esc(D.moT??moTx(D))}</textarea></label>
 ${A('memo','メモ（いあきゃらから更新すると置き換わります）',6)}
 <label class="f">基本情報（1行に1つ、「年齢：20歳」の形）<textarea id="e_info" data-ln="info" rows="4">${esc((D.info||[]).map(x=>x.n+'：'+x.v).join('\n'))}</textarea></label>
