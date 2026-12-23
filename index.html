@@ -44,14 +44,17 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .art img,.art svg{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 60%;filter:drop-shadow(14px 10px 0 rgba(0,0,0,.13));display:block}
 .vars{position:absolute;left:0;right:150px;bottom:16px;padding:0 14px 0 20px;display:flex;overflow-x:auto;gap:6px;z-index:4;scrollbar-width:none}.vars button{flex:none}
 #fig{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}#fig img{-webkit-touch-callout:none;pointer-events:none}
-.say{position:absolute;left:var(--x,14px);top:var(--y,50%);rotate:var(--q,0deg);width:max-content;min-width:92px;max-width:min(260px,calc(100% - 28px));z-index:6;background:var(--c1);color:var(--on1);border-radius:22px;padding:12px 18px;cursor:pointer;filter:drop-shadow(0 5px 0 rgba(0,0,0,.28));transform-origin:var(--tx,50%) -18px;animation:sy .36s cubic-bezier(.2,1.7,.4,1) both}
+.say{position:absolute;left:var(--x,14px);top:var(--y,50%);width:max-content;min-width:92px;max-width:min(260px,calc(100% - 28px));z-index:6;background:var(--c1);color:var(--on1);border-radius:22px;padding:12px 18px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.28);transform-origin:var(--tx,50%) -18px;will-change:transform,opacity;animation:sy .24s cubic-bezier(.2,.8,.3,1) both}
 .say::before{content:"";position:absolute;left:var(--tx,50%);top:-19px;width:34px;height:21px;margin-left:-10px;background:inherit;clip-path:polygon(0 100%,18% 0,100% 100%)}
-.say span{display:block;max-height:190px;overflow-y:auto;font-weight:900;font-size:14px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;scrollbar-width:thin}
-#bBgm{position:absolute;right:14px;top:14px;z-index:5;max-width:min(210px,52%);gap:9px;padding:4px 16px 4px 13px}#bBgm b{overflow:hidden;text-overflow:ellipsis;font-weight:900}
+.say span{display:block;max-height:190px;overflow-y:auto;font-weight:900;font-size:14px;line-height:22px;white-space:pre-line;overflow-wrap:anywhere;scrollbar-width:thin}
+#mus{position:absolute;left:14px;top:12px;z-index:7;display:flex;gap:6px;max-width:calc(100% - 28px)}
+#bVol{flex:none;width:44px;height:44px;border-radius:99px;background:#0c0c0d;color:#fff;display:grid;place-items:center}#bVol svg{width:22px;height:22px;display:block;filter:none}#bVol[aria-expanded=true]{background:var(--c2);color:var(--on2)}
+#pVol{position:absolute;left:0;top:50px;width:250px;max-width:calc(100vw - 28px);background:#0c0c0d;color:#fff;border-radius:22px;padding:10px 18px;display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:2px 12px;align-items:center;font-size:13px;font-weight:700}#pVol label{grid-column:1/-1}#pVol input{width:100%;height:36px;accent-color:var(--c2);touch-action:none;margin:0}#pVol output{font:400 18px/1 var(--en);text-align:right}
+#bBgm{max-width:210px;gap:9px;padding:4px 16px 4px 13px}#bBgm b{overflow:hidden;text-overflow:ellipsis;font-weight:900}
 .eq{flex:none;display:flex;align-items:flex-end;gap:3px;height:16px}.eq i{width:4px;height:5px;background:#fff}[aria-pressed=true] .eq i{background:var(--c2);height:100%;transform-origin:50% 100%;animation:eq .8s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.5s!important}.eq i:nth-child(3){animation-delay:-.2s!important}
 @keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 .hop{animation:hp .34s ease-out!important}
-@keyframes sy{from{transform:scale(.3);opacity:0}}@keyframes hp{35%{transform:translateY(-12px)}70%{transform:translateY(3px)}}
+@keyframes sy{from{transform:scale(.82);opacity:0}}@keyframes hp{40%{transform:translateY(-7px)}}
 .deco .say{display:none}
 .lrow{border:2px solid #000;background:#fff;padding:10px;display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:center}.lrow .face{height:60px}.lrow .wd{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
 .vars button{min-height:40px;padding:4px 14px;background:#000;color:#fff;font-weight:700;font-size:13px;transform:skewX(-14deg)}
@@ -94,7 +97,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .stk img.ol{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}
 #bSt{position:absolute;right:14px;bottom:16px;z-index:5}
 .deco .stk{pointer-events:auto;touch-action:none;cursor:grab}.deco .fig{pointer-events:none}.deco .stk.on{outline:3px dashed #000;outline-offset:4px;box-shadow:0 0 0 4px #fff}
-.deco .rail,.deco .nav,.deco #bAdd,.deco #bEdit,.deco #bSt,.deco #bBgm,.deco .vars,.deco .strip{display:none!important}
+.deco .rail,.deco .nav,.deco #bAdd,.deco #bEdit,.deco #bSt,.deco #mus,.deco .vars,.deco .strip{display:none!important}
 .tray{position:fixed;right:0;bottom:0;width:min(100%,680px);background:#000;color:#fff;z-index:30;padding:10px 16px 14px;display:grid;gap:8px}
 .tl{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;scrollbar-width:thin;scrollbar-color:#777 #000}.tl>*{flex:none;width:62px;height:62px;background:#3a3c41;border-radius:12px;padding:8px;cursor:pointer;display:grid;place-items:center;text-align:center;font-weight:900;font-size:13px;line-height:1.25}
 .tl svg,.tl img{width:46px;height:46px;object-fit:contain;overflow:visible}.tl .up{background:#d8f21d;color:#000;padding:4px}
@@ -124,6 +127,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
  .scene{display:block;padding-bottom:86px;overflow:clip}
  .bg{height:clamp(420px,122vw,700px);bottom:auto}.bg .slab{clip-path:polygon(0 0,88% 0,0 86%)}.bg .corner{clip-path:polygon(100% 66%,100% 100%,62% 100%)}.bg .cut{clip-path:polygon(0 16%,0 42%,30% 16%)}
  .art{height:clamp(420px,122vw,700px)}.art .fig{inset:12px 0 0 10%}
+ .hasb .tab{top:66px!important}.hasb .bg .cut{clip-path:polygon(0 25%,0 51%,30% 25%)!important}
  .tab{top:5%;padding:10px 30px 8px 12px}.tab b{font-size:15px}.tab em{font-size:44px}
  .info{padding:16px 16px 20px;background:var(--paper)}.body{overflow:visible;min-height:0;padding-right:0}
  .strip{position:fixed;left:0;right:0;bottom:0;background:#000;margin:0;z-index:15;padding:10px 16px 8px}.strip button{background:#55575c}
@@ -136,7 +140,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
  <section class="scene" id="scene" aria-live="polite">
   <div class="bg"><i class="floor"></i><i class="slab"></i><i class="cut"></i><i class="corner"></i></div>
   <div class="tab"><b>探索者紹介</b><span>Investigators</span><em id="no">01</em></div>
-  <div class="art" id="art"><div class="fig" id="fig" role="button" tabindex="0" aria-label="タップするとセリフを話します"></div><div id="say" hidden></div><div class="vars" id="vars"></div><button class="pill dk" id="bBgm" aria-pressed="false" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b></b></button><button class="pill dk" id="bSt">シールを貼る</button></div>
+  <div class="art" id="art"><div class="fig" id="fig" role="button" tabindex="0" aria-label="タップするとセリフを話します"></div><div id="say" hidden></div><div class="vars" id="vars"></div><div id="mus" hidden><button class="pill dk" id="bBgm" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b></b></button><button id="bVol" aria-expanded="false" aria-controls="pVol"></button><div id="pVol" hidden><label for="rVol">BGMの音量（全員共通）</label><input type="range" id="rVol" min="0" max="100" step="1"><output id="oVol" for="rVol"></output></div></div><button class="pill dk" id="bSt">シールを貼る</button></div>
   <div class="info">
    <div class="nm"><div class="ghost" id="ghost" aria-hidden="true"></div><small id="ruby"></small><h2 id="name"></h2></div>
    <div class="meta" id="meta"></div>
@@ -250,7 +254,7 @@ input[type=color]{padding:4px!important;height:46px}input[type=range]{accent-col
 
 <style>.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:15px}.ck input{width:24px;height:24px;accent-color:#000;flex:none}.cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 14px}.fl1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:2px solid #000;background:#fff;padding:10px 12px;font-weight:700;overflow-wrap:anywhere}.fl1 small{display:block;font-weight:500;font-size:14px}</style>
 <dialog id="dEx"><div class="dlg"><div class="dh"><h2>公開用に書き出す</h2><button class="pill" data-close>閉じる</button></div><div class="dc">
- <label class="f">サイトの名前<input id="xT" value="探索者名鑑" maxlength="40"></label>
+ <label class="f">サイトの名前<input id="xT" value="そにのすばこ" maxlength="40"></label>
  <h3>載せる探索者</h3><div class="cks" id="xC"></div>
  <h3>載せる内容</h3><p>書き出したファイルの中身は、公開すると誰でも読めます。選ばなかったものはファイルに入りません。プロフィール、セリフ、能力値、技能、モチーフ、シナリオ名はいつも入ります。</p>
  <label class="f">メモ<select id="xM"><option value="0">入れない</option><option value="1">「秘匿」「通過後」「ネタバレ」の見出しを除いて入れる</option><option value="2">全部入れる</option></select></label>
@@ -514,13 +518,12 @@ function drawBody(c,go){
 let sayT=0,last=-1;
 const setFig=(c,i)=>{$('fig').innerHTML=i?`<img src="${esc(src(i))}" alt="${esc(c.name)}の立ち絵" style="${tf(i.p)}">`:figure(c)};
 function hush(back=1){clearTimeout(sayT);if($('say').hidden)return;$('say').hidden=true;$('say').className='';if(back){const c=now();setFig(c,(c.imgs||[])[vi])}}
-/* 吹き出しの場所。立ち絵の枠と画面の見えている範囲の中で、顔より下をランダムに選ぶ */
-let pX=-1,pY=-1;
+/* 吹き出しの場所。立ち絵の枠と画面の見えている範囲の中で、顔より下のまん中あたりで少しだけ動かす */
 function place(s){const A=$('art'),R=A.getBoundingClientRect(),W=A.clientWidth,H=A.clientHeight,w=s.offsetWidth,h=s.offsetHeight,st=$('strip'),fx=getComputedStyle(st).position==='fixed',
   vt=Math.max(0,document.querySelector('.top').getBoundingClientRect().bottom-R.top),vb=Math.min(H,(fx?st.getBoundingClientRect().top:innerHeight)-R.top),
-  x0=14,x1=Math.max(x0,W-w-14),y1=Math.max(vt+30,Math.min(H-h-78,vb-h-16)),y0=Math.min(y1,Math.max(H*.36,vt+30));let x=x0,y=y1;
- for(let i=0;i<12;i++){x=x0+Math.random()*(x1-x0);y=y0+Math.random()*(y1-y0);if(pX<0||Math.hypot(x-pX,y-pY)>Math.min(90,Math.hypot(x1-x0,y1-y0)*.35))break}
- pX=x;pY=y;for(const[k,v]of[['--x',Math.round(x)+'px'],['--y',Math.round(y)+'px'],['--q',(Math.random()*4-2).toFixed(1)+'deg'],['--tx',Math.round(Math.max(30,Math.min(w-34,W*.54-x)))+'px']])s.style.setProperty(k,v)}
+  x0=14,x1=Math.max(x0,W-w-14),y1=Math.max(vt+30,Math.min(H-h-78,vb-h-16)),y0=Math.min(y1,Math.max(H*.36,vt+30));const ct=(m,d,a,b)=>Math.round(Math.max(a,Math.min(b,m+(Math.random()*2-1)*d))),
+  x=ct((x0+x1)/2,Math.min(46,(x1-x0)*.22),x0,x1),y=ct(y0+(y1-y0)*.42,Math.min(40,(y1-y0)*.2),y0,y1);
+ for(const[k,v]of[['--x',x+'px'],['--y',y+'px'],['--tx',Math.round(Math.max(30,Math.min(w-34,W*.54-x)))+'px']])s.style.setProperty(k,v)}
 function speak(){const c=now(),l=(c.lines||[]).filter(x=>x.t);if(!l.length&&c.quote)l.push({t:c.quote});if(!l.length||SK)return;
  let k=Math.random()*l.length|0;if(l.length>1&&k===last)k=(k+1)%l.length;last=k;const x=l[k],im=c.imgs||[];
  setFig(c,im.find(m=>x.i&&ik(m)===x.i)||im[vi]);
@@ -557,24 +560,35 @@ $('body').onclick=async e=>{const c=now();if(e.target.dataset.cl){OPEN.delete(e.
  if(e.target.id==='bKoma'){const v=c.vit||{},cmd=c.cmd||'CCB<={SAN} 【SAN値チェック】\n'+(c.skills||[]).map(k=>`CCB<=${k.v} 【${k.n}】`).join('\n');
   const o={kind:'character',data:{name:c.name,initiative:+c.stats?.DEX||0,externalUrl:c.url||'',color:hex(c.c1,'#888888'),commands:cmd,status:['HP','MP','SAN'].map(k=>({label:k,value:+v[k]||0,max:+v[k]||0})),params:ST.map(s=>({label:s,value:String(c.stats?.[s]??'')}))}};
   try{await navigator.clipboard.writeText(JSON.stringify(o));e.target.textContent='コピーしました'}catch(x){e.target.textContent='コピーできませんでした'}}};
-let sx=null,sy=0,tapF=false;$('art').onpointerdown=e=>{if(!SK&&!e.target.closest('button,#say')){sx=e.clientX;sy=e.clientY;tapF=!!e.target.closest('#fig')}};addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>50&&Math.abs(e.clientX-sx)>Math.abs(e.clientY-sy))stepC(e.clientX<sx?1:-1);else if(sx!=null&&tapF&&Math.hypot(e.clientX-sx,e.clientY-sy)<10)speak();sx=null});addEventListener('pointercancel',()=>sx=null);
+let sx=null,sy=0,tapF=false;$('art').onpointerdown=e=>{if(!SK&&!e.target.closest('button,#say,#mus')){sx=e.clientX;sy=e.clientY;tapF=!!e.target.closest('#fig')}};addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>50&&Math.abs(e.clientX-sx)>Math.abs(e.clientY-sy))stepC(e.clientX<sx?1:-1);else if(sx!=null&&tapF&&Math.hypot(e.clientX-sx,e.clientY-sy)<10)speak();sx=null});addEventListener('pointercancel',()=>sx=null);
 $('art').ondragstart=e=>e.preventDefault();
 addEventListener('keydown',e=>{if(SK||document.querySelector('dialog[open]')||page()!=='top'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')stepC(1);if(e.key==='ArrowLeft')stepC(-1)});
 
 /* ---------- BGM ---------- */
-const au=new Audio();au.loop=true;let bOn=false,bKey='',bSeq=0,bBad='';const bUrl=new Map(),bk=b=>b?b.f||b.id||b.name+(b.data||'').length:'';
+const au=new Audio();au.loop=true;let bOn=false,bKey='',bSeq=0,bBad='',bWho='';const bUrl=new Map(),bk=b=>b?b.f||b.id||b.name+(b.data||'').length:'';
 const quiet=(()=>{const n=800,a=new Uint8Array(44+n).fill(128),v=new DataView(a.buffer),t=(o,x)=>[...x].forEach((c,i)=>a[o+i]=c.charCodeAt(0));t(0,'RIFF');v.setUint32(4,36+n,true);t(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);t(36,'data');v.setUint32(40,n,true);return URL.createObjectURL(new Blob([a],{type:'audio/wav'}))})();
 const toUrl=d=>{const m=d.match(/^data:([^;,]*)[^,]*,/),b=atob(d.slice(m[0].length)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:m[1]||'audio/mpeg'}))};
 async function bSrc(b){const k=bk(b);if(b.f&&b.v)return fresh.get(b.f)||b.f;if(b.v)return'/_blob/'+encodeURIComponent(b.id);if(!bUrl.has(k)){let d=b.data;if(!d){const q=await fetch(b.f||'/_blob/'+encodeURIComponent(b.id));if(!q.ok)throw Error();d=(await q.json()).data}bUrl.set(k,toUrl(d))}return bUrl.get(k)}
-function bText(b,t){const e=$('bBgm');e.hidden=!b;if(!b)return;e.lastChild.textContent=t||b.name||'BGM';e.setAttribute('aria-pressed',String(bOn&&!t));e.setAttribute('aria-label',`BGM「${b.name||''}」を${bOn?'止める':'流す'}`)}
-async function bgm(c){const b=c.bgm,k=bk(b);
+function bText(b,t){const e=$('bBgm');$('mus').hidden=!b;$('scene').classList.toggle('hasb',!!b);if(!b)return;e.lastChild.textContent=t||b.name||'BGM';e.setAttribute('aria-pressed',String(bOn&&!t));e.setAttribute('aria-label',`BGM「${b.name||''}」を${bOn?'止める':'流す'}`)}
+async function bgm(c){const b=c.bgm,k=bk(b);if(bOn&&bWho!==c.id){bOn=false;au.pause();au.currentTime=0}
  if(!bOn||!b||page()!=='top'||document.hidden){bSeq++;au.pause();if(k!==bKey)bKey='';return bText(b,k&&k===bBad?'再生できません':'')}
  if(k===bKey){if(au.paused)au.play().catch(()=>{});return bText(b)}
  const q=++bSeq;bKey=k;au.pause();bText(b,'読み込み中…');
  try{const u=await bSrc(b);if(q!==bSeq)return;au.src=u;au.loop=true;await au.play();if(q===bSeq){bBad='';bText(b)}}
  catch(x){if(q!==bSeq||x?.name==='AbortError')return;bOn=false;bKey='';bBad=k;bText(b,'再生できません')}}
-$('bBgm').onclick=()=>{bOn=!bOn;if(bOn&&!bKey){au.src=quiet;au.play().catch(()=>{})}bgm(now())};
+$('bBgm').onclick=()=>{bOn=!bOn;bWho=now().id;if(bOn)mixer();if(bOn&&!bKey){au.src=quiet;au.play().catch(()=>{})}bgm(now())};
 document.addEventListener('visibilitychange',()=>bgm(now()));
+/* 音量。iPhoneは再生側の音量を変えられないので、音の通り道で調整する */
+let ac=null,gn=null,vol=100;try{const v=localStorage.getItem('soni-vol');if(v!==null&&+v>=0&&+v<=100)vol=+v}catch(e){}
+const gain=()=>(vol/100)**2,setVol=()=>{if(gn)gn.gain.setTargetAtTime(gain(),ac.currentTime,.02);else au.volume=gain()};
+function mixer(){try{if(!ac){const A=self.AudioContext||self.webkitAudioContext;if(!A)return setVol();if(navigator.audioSession)navigator.audioSession.type='playback';const x=new A(),n=x.createGain(),m=x.createMediaElementSource(au);m.connect(n);n.connect(x.destination);ac=x;gn=n;au.volume=1;n.gain.value=gain()}if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){setVol()}}
+function drawVol(){$('rVol').value=vol;$('oVol').textContent=vol;$('bVol').setAttribute('aria-label',`BGMの音量を調整（今は${vol}）`);
+ $('bVol').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 9h4l5-4.5v15L7 15H3z" fill="currentColor" stroke-linejoin="round"/>${vol?`<path d="M15.5 9.2a4 4 0 0 1 0 5.6"/>${vol>45?'<path d="M18.3 6.4a8 8 0 0 1 0 11.2"/>':''}`:'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`}
+const openVol=o=>{$('pVol').hidden=!o;$('bVol').setAttribute('aria-expanded',String(o))};
+$('bVol').onclick=()=>openVol($('pVol').hidden);
+$('rVol').oninput=e=>{vol=+e.target.value;setVol();drawVol();try{localStorage.setItem('soni-vol',vol)}catch(x){}};
+addEventListener('pointerdown',e=>{if(!$('pVol').hidden&&!e.target.closest('#mus'))openVol(false)});
+setVol();drawVol();
 
 /* ---------- 誕生日カレンダー ---------- */
 const page=()=>({'#birthday':'birthday','#motif':'motif'}[location.hash]||'top'),onCal=()=>page()==='birthday';
@@ -728,7 +742,7 @@ ${[['arts','魔導書・呪文・アーティファクト'],['enc','遭遇した
 <h3>鍵つきメモ</h3><p>秘匿などを、パスワードを知っている人だけが読めるメモにできます。中身は暗号化して保存します。<b>見出しは誰にでも見えます。パスワードを忘れると、中身は誰にも戻せません。</b></p>
 ${D.sec.map((x,i)=>{const o=SX.get(x.id);return`<div class="lkE"><label class="f">見出し<input id="kt${i}" data-kt="${i}" value="${esc(x.t)}" placeholder="HO4 秘匿 など"></label>${o?`<label class="f">パスワード（何文字でも。長いほど破られにくくなります）<input id="kp${i}" data-kp="${i}" value="${esc(o.pw)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="f">中身<textarea id="kx${i}" data-kx="${i}" rows="6">${esc(o.tx)}</textarea></label>`:`<label class="f">今のパスワード<input id="ko${i}" type="password" autocomplete="off" autocapitalize="off"></label><div><button class="pill dk" data-ko="${i}">開いて編集</button></div>`}<div class="row"><button class="x" data-kd="${i}">このメモを消す</button><span id="km${i}" role="status" style="font-size:14px;font-weight:700"></span></div></div>`}).join('')}
 <div class="row"><button class="pill ln" id="addK">鍵つきメモを追加</button>${D.memo&&cutSpoil(D.memo)[1]?'<button class="pill ln" id="mvK">メモの秘匿部分をここへ移す</button>':''}</div>
-<h3>BGM</h3><p>紹介ページの立ち絵の右上に再生ボタンが出ます。MP3・M4A・WAVなどの音声か、MP4の動画を1曲登録できます（20MBまで）。</p>
+<h3>BGM</h3><p>紹介ページの立ち絵の左上に再生ボタンが出ます。MP3・M4A・WAVなどの音声か、MP4の動画を1曲登録できます（20MBまで）。</p>
 ${D.bgm?`<label class="f">曲名<input id="e_bg" value="${esc(D.bgm.name)}"></label>${bNew?`<audio controls src="${bNew}" style="width:100%"></audio>`:''}`:''}
 <div class="row"><label class="pill dk" for="bgf" tabindex="0">${D.bgm?'曲を差し替える':'曲を選ぶ'}</label><input type="file" id="bgf" accept="audio/*,video/mp4,.mp3,.m4a,.aac,.wav,.ogg" hidden>${D.bgm?'<button class="x" id="bgx">BGMを外す</button>':''}<span id="bgm" role="status"></span></div>
 <h3>能力値</h3><label class="f">ルール<select id="e_edition" data-k="edition"><option value="6"${D.edition!=='7'?' selected':''}>クトゥルフ神話TRPG（6版）</option><option value="7"${D.edition==='7'?' selected':''}>新クトゥルフ神話TRPG（7版）</option></select></label>
