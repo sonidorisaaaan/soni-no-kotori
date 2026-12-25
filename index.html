@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <title>そにのすばこ</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400..900&display=swap">
 <style>
 :root{color-scheme:light;--c1:#3f7fe8;--c2:#d8f21d;--on1:#111;--on2:#111;--ink:#0c0c0d;--paper:#e8e8e8;--mute:#5d5f63;
 --big:"Dela Gothic One","Noto Sans JP",sans-serif;--en:Anton,"Arial Narrow",Impact,sans-serif}
@@ -138,7 +139,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 @keyframes wp{0%{opacity:1;clip-path:polygon(-40% 0,-10% 0,-40% 100%,-70% 100%)}50%{opacity:1;clip-path:polygon(0 0,130% 0,100% 100%,-30% 100%)}100%{opacity:1;clip-path:polygon(140% 0,170% 0,140% 100%,110% 100%)}}
 @keyframes fg{from{transform:translateX(-14%);opacity:0}}@keyframes tx{from{transform:translateX(60px);opacity:0}}
 @media(max-width:899px){
- .top{flex-wrap:wrap;height:104px;row-gap:0;align-content:flex-start;padding-top:10px}.top h1{margin-right:auto;line-height:36px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.nav{order:9;width:100%;margin:4px 0 0}.nav a{flex:1;justify-content:center;padding:0 8px}
+ .top{flex-wrap:wrap;height:104px;row-gap:0;align-content:flex-start;padding-top:10px}.top h1{margin-right:auto;line-height:36px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.nav{order:9;width:100%;margin:4px 0 0}.nav{gap:0}.nav a{flex:1 1 auto;justify-content:center;padding:0 6px;white-space:nowrap}
  .app{display:flex;flex-direction:column;height:auto;min-height:0}
  .rail{order:-1;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:6px 16px 10px}
  .rail button{min-height:44px;display:flex;align-items:center;padding:4px 14px;border-radius:99px;white-space:nowrap}.rail button b{font-size:18px}
@@ -152,9 +153,10 @@ button{cursor:pointer;border:0;background:none;padding:0}
  .strip{position:fixed;left:0;right:0;bottom:0;background:#000;margin:0;z-index:15;padding:10px 16px 8px}.strip button{background:#55575c}
  .tabs button{flex:1;padding:4px 2px}
 }
+@media(max-width:380px){.nav a{font-size:13px;padding:0 4px}}@media(max-width:340px){.nav a{font-size:12px;padding:0 2px}}
 @media(max-width:480px){.st{grid-template-columns:1fr}.vit{grid-template-columns:1fr 1fr;gap:6px 18px}.sk{grid-template-columns:1fr 1fr}.top h1{font-size:17px}.top .pill{padding:4px 12px}.top .w{display:none}}
 </style>
-<header class="top"><h1>そにのすばこ</h1><nav class="nav" id="nav" aria-label="ページ"><a href="#top">探索者</a><a href="#birthday">誕生日</a><a href="#motif">モチーフ</a></nav><button class="pill ln" id="bEdit">編集</button><button class="pill go" id="bAdd"><span class="w">探索者を</span>追加</button></header>
+<header class="top"><h1>そにのすばこ</h1><nav class="nav" id="nav" aria-label="ページ"><a href="#top">探索者</a><a href="#birthday">カレンダー</a><a href="#motif">モチーフ</a><a href="#scenario">シナリオ</a><a href="#about">自己紹介</a></nav><button class="pill ln" id="bEdit">編集</button><button class="pill go" id="bAdd"><span class="w">探索者を</span>追加</button></header>
 <main class="app" id="app">
  <section class="scene" id="scene" aria-live="polite">
   <div class="bg"><i class="floor"></i><i class="slab"></i><i class="cut"></i><i class="corner"></i></div>
@@ -191,9 +193,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .gd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:12px}
 .gd span.wd{text-align:center;font-weight:900;font-size:13px}.gd span.wd:first-child{color:#b3122a}.gd span.wd:nth-child(7){color:#1f55b5}
 .gd .d{min-height:88px;background:#f7f7f7;padding:4px;display:flex;flex-direction:column;gap:3px;text-align:left}
-.gd .d>b{font:400 17px/1.1 var(--en)}.gd .now{box-shadow:inset 0 0 0 3px #000}.gd button.d{background:var(--k);color:var(--o)}
+.gd .d>b{font:400 17px/1.1 var(--en)}.gd .now{box-shadow:inset 0 0 0 3px #000}.gd button.d{background:var(--k,#f7f7f7);color:var(--o,var(--ink))}
 .gd .fs{display:flex;flex:1;gap:2px;min-height:34px;max-height:62px}.gd .fs .face{flex:1;clip-path:polygon(22% 0,100% 0,78% 100%,0 100%)}.gd .more{font-size:13px;font-weight:900;line-height:1}
-.bl h4{font:900 18px/1.3 var(--big);margin:0 0 4px;border-bottom:3px solid #000;padding-bottom:8px}.bl+.bl{margin-top:26px}
+.bl h4{font:900 18px/1.3 var(--big);margin:0 0 4px;border-bottom:3px solid #000;padding-bottom:8px}.bl:not([hidden])~.bl{margin-top:26px}
 .bl .go1{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 0;border-bottom:2px solid #c3c4c7}
 .bl .face{height:52px;clip-path:polygon(22% 0,100% 0,78% 100%,0 100%)}.bl .go1 b{display:block;font-weight:900;line-height:1.35;overflow-wrap:anywhere}.bl .go1 small{font-size:14px;color:var(--mute);font-weight:700}
 .bl .go1 em{font:400 20px/1 var(--en);white-space:nowrap}.bl p{margin:8px 0;font-size:15px}
@@ -205,8 +207,8 @@ button{cursor:pointer;border:0;background:none;padding:0}
 <main class="cal" id="cal" hidden>
  <section class="hero" id="hero"></section>
  <div class="cw"><div class="ms" id="ms" aria-label="月を選ぶ"></div>
-  <section><div class="mh" id="mh"></div><div class="gd" id="gd"></div></section>
-  <aside><div class="bl" id="bm"></div><div class="bl" id="bn"></div></aside></div>
+  <section><div class="sw" id="sw" role="group" aria-label="カレンダーに出すもの"><button data-bo="0">誕生日と予定</button><button data-bo="1">誕生日だけ</button></div><div class="mh" id="mh"></div><div class="gd" id="gd"></div></section>
+  <aside><div class="bl" id="pln"></div><div class="bl" id="bm"></div><div class="bl" id="bn"></div></aside></div>
 </main>
 
 <style>
@@ -225,6 +227,44 @@ button{cursor:pointer;border:0;background:none;padding:0}
 <main class="mot" id="mot" hidden>
  <section class="mh1"><h2>モチーフと誕生花</h2><p id="mcount"></p></section>
  <div class="mg" id="mg"></div>
+</main>
+<style>
+.sw{display:flex;width:fit-content;background:#cfd0d3;border-radius:99px;padding:3px;margin-bottom:12px}.sw button{min-height:44px;padding:4px 18px;border-radius:99px;font-weight:900;font-size:14px}.sw [aria-pressed=true]{background:#000;color:#fff}
+.gd .pl{display:block;background:var(--k,#000);color:var(--o,#fff);font-weight:700;font-size:11px;line-height:14px;border:3px solid var(--k,#000);overflow:hidden;max-height:34px;flex:none;box-sizing:border-box;overflow-wrap:anywhere}
+.gd button.d .pl{box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.bh{display:flex;align-items:center;gap:10px;border-bottom:3px solid #000;padding-bottom:8px}.bh h4{border:0;padding:0;margin:0 auto 0 0}.bh .pill{min-height:44px;padding:4px 16px}
+.pr{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:2px solid #c3c4c7;scroll-margin-top:120px}
+.pr time{background:var(--k);color:var(--o);text-align:center;padding:9px 4px 8px;display:block}.pr time b{display:block;font:400 25px/1 var(--en)}.pr time small{display:block;font-size:13px;font-weight:700;color:inherit;margin-top:4px}
+.pr h5{margin:0;font:900 16px/1.4 var(--big);overflow-wrap:anywhere}.pr p{margin:2px 0 0;font-size:14px;overflow-wrap:anywhere;white-space:pre-line}.pr .pill{min-height:44px;padding:4px 14px}.pr .ac{display:grid;gap:6px}
+.tg{display:inline-block;background:#000;color:#fff;font-weight:900;font-size:12px;line-height:1;padding:4px 7px;margin-right:6px;vertical-align:2px}
+.ab{background:var(--paper);min-height:calc(100% - 56px)}.ab .mh1 .pill{margin-top:16px}
+.aw{max-width:1240px;margin:auto;padding:26px 16px 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:34px 40px;align-items:start}
+.aw h3{font:900 20px/1.3 var(--big);margin:0;border-bottom:3px solid #000;padding-bottom:8px;display:flex;align-items:baseline;gap:8px}.aw h3 small{font-size:15px;font-weight:700;color:var(--mute)}
+.ai{margin:0}.ai div{display:grid;grid-template-columns:minmax(84px,32%) minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:2px solid #c3c4c7}.ai dt{font-weight:900;font-size:14px;line-height:1.7;color:var(--mute)}.ai dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.aw .ax{white-space:pre-line;overflow-wrap:anywhere;margin:16px 0 0;line-height:1.85}.al{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ps{list-style:none;margin:0;padding:0}.ps li{padding:12px 0;border-bottom:2px solid #c3c4c7;display:grid;gap:8px}.ps b{font:900 17px/1.4 var(--big);overflow-wrap:anywhere}
+.pc{display:flex;flex-wrap:wrap;gap:0 18px}.pc button{min-height:36px;font-weight:700;font-size:14px;text-align:left;color:var(--mute);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.ps li{gap:2px!important}.a1{display:grid;gap:34px}.tw{background:var(--c1);color:var(--on1);margin:0 0 0 8px;font-size:13px;padding:5px 9px;border-radius:99px;white-space:nowrap}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:8px;margin-top:8px}.dr input{min-height:46px;min-width:0;width:100%;padding:9px 12px;border:2px solid #000;background:#fff;border-radius:0;font-size:16px;-webkit-appearance:none;appearance:none}.dr button{font-weight:900;font-size:14px;border:2px solid #000}
+.dc label.f input[type=time]{-webkit-appearance:none;appearance:none}
+@media(max-width:899px){.aw{grid-template-columns:minmax(0,1fr);padding-top:20px}}
+</style>
+<main class="ab" id="about" hidden>
+ <section class="mh1"><h2 id="aN"></h2><p id="aS"></p><div id="aE"></div></section>
+ <div class="aw"><div class="a1"><section id="aI"></section><section id="aW"></section></div><section id="aP"></section></div>
+</main>
+<style>
+.bxs{max-width:1240px;margin:auto;padding:18px 16px 56px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:18px;align-items:start}.bxs>p{margin:8px 0}
+.bx{background:#fafafa;scroll-margin-top:116px}.bx header{background:#000;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 16px;min-height:60px}.bx h3{margin:0 auto 0 0;font:900 19px/1.35 var(--big);overflow-wrap:anywhere}.bx header .pill{min-height:44px;padding:4px 16px;background:#fff;color:#000;flex:none}
+.bx .in{padding:14px 16px 18px;display:grid;gap:16px}.bx .in p{margin:0}
+.fl{list-style:none;margin:0;padding:0}.fl a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 0;border-bottom:2px solid #d3d4d7;color:inherit;font-weight:900;text-decoration:none;overflow-wrap:anywhere}.fl a::after{content:"→";margin-left:auto;font-weight:900}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}.gl figure{margin:0}.gl button{display:block;width:100%;aspect-ratio:1;background:#d9dadd;overflow:hidden}.gl img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}.gl figcaption{font-size:13px;font-weight:700;line-height:1.5;margin-top:4px;overflow-wrap:anywhere}
+.bk{border:2px solid #000;padding:12px 14px 14px;display:grid;gap:12px}.bk>b{font:900 15px/1.4 var(--big)}.bk form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.bk input{min-height:46px;min-width:0;padding:9px 12px;border:2px solid #000;background:#fff;border-radius:0;font-size:16px}.bk form span{grid-column:1/-1;font-size:14px;font-weight:700}.bk form span:empty{display:none}
+.bi{border:2px solid #000;background:#fff;padding:12px;display:grid;gap:10px}.bi.im1{grid-template-columns:84px minmax(0,1fr)}.bi.im1>.w1{display:grid;gap:8px}.bi img{width:84px;height:84px;object-fit:cover;background:#d9dadd}.bi .ft{display:flex;align-items:center;justify-content:space-between;gap:10px}.bi .x{padding:0 10px}
+#dIm{width:100%;background:#000;margin:0}#dIm .vw{flex:1;min-height:0;display:grid;place-items:center;padding:0 8px 16px}#dIm img{max-width:100%;max-height:100%;object-fit:contain}
+</style>
+<main class="ab" id="bxp" hidden>
+ <section class="mh1"><h2>シナリオの記録</h2><p>シナリオごとのふせったーとイラスト</p><div id="bxE"></div></section>
+ <div class="bxs" id="bxs"></div>
 </main>
 <div class="tray" id="tray" hidden><div class="tl" id="tl"></div><input type="file" id="stf" accept="image/png,image/webp,image/gif,image/jpeg" multiple hidden><div class="tc" id="tc"></div><div class="tb" id="tb"></div><div id="tm" role="status" style="font-size:14px;font-weight:700"></div></div>
 
@@ -256,17 +296,16 @@ input[type=color]{padding:4px!important;height:46px}input[type=range]{accent-col
 </style>
 <dialog id="dImp"><div class="dlg"><div class="dh"><h2 id="impT">いあきゃらから追加</h2><button class="pill" data-close>閉じる</button></div>
  <div class="dc">
-  <label class="f">いあきゃらのリンク<input id="iUrl" type="url" inputmode="url" placeholder="https://iachara.com/char/…/view" autocomplete="off"></label>
-  <div id="step" class="dc" style="padding:0;overflow:visible" hidden>
-   <p>次に、いあきゃらを開いて中身をコピーしてください。</p>
+  <div id="step" class="dc" style="padding:0;overflow:visible">
+   <p>いあきゃらでキャラクターを開いて、中身を持ってきてください。</p>
    <ol class="how"><li>閲覧画面の「出力」を押す</li><li><b>メモや通過シナリオも入れるとき：</b>テキストで出力して、ファイルを保存するか文章をコピーする</li><li><b>能力値と技能だけのとき：</b>「すべての技能を出力」を選んで「ココフォリア駒出力」を押す</li><li>ここに戻って、ファイルを選ぶか貼り付ける</li></ol>
-   <div><a class="pill go" id="iOpen" target="_blank" rel="noopener">いあきゃらを開く</a></div>
+   <div><a class="pill go" id="iOpen" href="https://iachara.com/" target="_blank" rel="noopener">いあきゃらを開く</a></div>
   </div>
   <div class="row"><label class="pill dk" for="iFile" tabindex="0">テキストファイルを選ぶ</label><input type="file" id="iFile" accept=".txt,text/plain" hidden><span id="iFn" role="status" style="font-size:14px;overflow-wrap:anywhere"></span></div>
   <label class="f">または、コピーした内容<textarea id="iData" rows="6" placeholder="いあきゃらテキストか駒データを貼り付け。両方を続けて貼っても読み取れます"></textarea></label>
   <div id="iMsg" role="status"></div>
   <div class="row"><button class="pill dk" id="iSave" disabled>この内容で登録</button><button class="pill ln" id="iBlank">手入力で作る</button></div>
-  <div id="ghBox" class="dc" style="padding:0;overflow:visible" hidden><div class="msg">このサイトで保存した内容は、誰でも見られます。あとで消しても、GitHubの履歴には残ります。</div><label class="ck"><input type="checkbox" id="iPub">いあきゃらのリンク、メモ、シナリオの感想、アーティファクトも載せる（「秘匿」「通過後」「ネタバレ」の見出しは除く）</label><div><button class="pill ln" id="bOut">この端末での編集を終える</button></div></div>
+  <div id="ghBox" class="dc" style="padding:0;overflow:visible" hidden><div class="msg">このサイトで保存した内容は、誰でも見られます。あとで消しても、GitHubの履歴には残ります。</div><label class="ck"><input type="checkbox" id="iPub">メモ、シナリオの感想、アーティファクトも載せる（「秘匿」「通過後」「ネタバレ」の見出しは除く）</label><div><button class="pill ln" id="bOut">この端末での編集を終える</button></div></div>
   <div id="exBox" class="dc" style="padding:0;overflow:visible"><h3>自分のサイトとして公開</h3><p>GitHub Pagesなどに置ける、閲覧専用のファイルを作れます。</p><div><button class="pill ln" id="bEx">公開用に書き出す</button></div></div>
  </div></div></dialog>
 
@@ -278,7 +317,7 @@ input[type=color]{padding:4px!important;height:46px}input[type=range]{accent-col
  <h3>載せる探索者</h3><div class="cks" id="xC"></div>
  <h3>載せる内容</h3><p>書き出したファイルの中身は、公開すると誰でも読めます。選ばなかったものはファイルに入りません。プロフィール、セリフ、能力値、技能、モチーフ、シナリオ名はいつも入ります。</p>
  <label class="f">メモ<select id="xM"><option value="0">入れない</option><option value="1">「秘匿」「通過後」「ネタバレ」の見出しを除いて入れる</option><option value="2">全部入れる</option></select></label>
- <label class="ck"><input type="checkbox" id="xS">シナリオの感想・メモ</label><label class="ck"><input type="checkbox" id="xA">魔導書・アーティファクト・遭遇した存在</label><label class="ck"><input type="checkbox" id="xU">いあきゃらへのリンク（リンク先でメモなどが読めます）</label><label class="ck"><input type="checkbox" id="xK" checked>鍵つきメモ（暗号化したまま。パスワードで開けます）</label><label class="ck"><input type="checkbox" id="xB" checked>BGM</label><label class="ck"><input type="checkbox" id="xN" checked>検索サイトに出にくくする</label>
+ <label class="ck"><input type="checkbox" id="xS">シナリオの感想・メモ</label><label class="ck"><input type="checkbox" id="xA">魔導書・アーティファクト・遭遇した存在</label><label class="ck"><input type="checkbox" id="xK" checked>鍵つきメモ（暗号化したまま。パスワードで開けます）</label><label class="ck"><input type="checkbox" id="xB" checked>BGM</label><label class="ck"><input type="checkbox" id="xP" checked>自己紹介と通過予定</label><label class="ck"><input type="checkbox" id="xW" checked>シナリオの記録（鍵つきのものは暗号化したまま）</label><label class="ck"><input type="checkbox" id="xN" checked>検索サイトに出にくくする</label>
  <div><button class="pill dk" id="xGo">ファイルを作る</button></div>
  <h3>GitHubで編集している場合</h3><p>上のファイルを入れ直すと、GitHubで編集した内容は今のこのサイトの内容に置き換わります。見た目や機能だけを新しくしたいときは、こちらを使ってください。</p><div><button class="pill ln" id="xSl">中身を残して機能だけ更新する</button></div><div id="xO" role="status" style="display:grid;gap:10px"></div>
 </div></div></dialog>
@@ -291,6 +330,12 @@ input[type=color]{padding:4px!important;height:46px}input[type=range]{accent-col
  <div id="gM" role="status"></div><div><button class="pill dk" id="gS">編集できるようにする</button></div>
 </div></div></dialog>
 <div id="gB" role="status" hidden style="position:fixed;left:16px;right:16px;bottom:100px;margin:auto;width:fit-content;max-width:calc(100% - 32px);z-index:40;background:#000;color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;font-size:14px"></div>
+<dialog id="dPl"><div class="dlg"><div class="dh"><h2>通過予定</h2><button class="pill" data-close>閉じる</button></div><div class="dc" id="pd"></div></div></dialog>
+<dialog id="dSi"><div class="dlg"><div class="dh"><h2>自己紹介を編集</h2><button class="pill" data-close>閉じる</button></div><div class="dc" id="sd"></div></div></dialog>
+<dialog id="dBx"><div class="dlg"><div class="dh"><h2>シナリオの記録</h2><button class="pill" data-close>閉じる</button></div><div class="dc" id="bd_"></div></div></dialog>
+<dialog id="dIm"><div class="dlg"><div class="dh"><h2 id="imC"></h2><button class="pill" data-close>閉じる</button></div><div class="vw"><img id="imV" alt=""></div></div></dialog>
+<div id="lt" hidden style="position:fixed;left:12px;right:12px;bottom:96px;margin:auto;width:fit-content;max-width:calc(100% - 24px);z-index:18;background:#000;color:#fff;border-radius:18px;padding:12px 14px;display:grid;gap:10px;font-size:14px;font-weight:700"><span id="ltT" role="status"></span><span class="row"><button class="pill go" id="ltY">軽くする</button><button class="pill" id="ltN">あとで</button></span></div>
+<style>#lt[hidden]{display:none!important}</style>
 <dialog id="dMo"><div class="dlg"><div class="dh"><h2>モチーフを編集</h2><button class="pill" data-close>閉じる</button></div><div class="dc" id="md"></div></div></dialog>
 
 <script>
@@ -411,7 +456,7 @@ const figure=c=>{const a=hex(c.c1,'#3f7fe8'),b=hex(c.c2,'#d8f21d');return`<svg v
 <circle cx="82" cy="566" r="74" fill="${b}" opacity=".28"/><path d="M82 476v30M58 506h48l8 14H50z" stroke="#111" stroke-width="6" fill="#111"/><path d="M54 520h56l-6 82H60z" fill="${b}"/><path d="M82 540q18 28 0 48-18-20 0-48z" fill="#fff"/><path d="M50 602h64v14H50zM80 520h4v82h-4z" fill="#111"/><circle cx="80" cy="474" r="16" fill="#e6c3ad"/></svg>`};
 const src=i=>i.r?PUB.img[i.r]:/^(img|bgm)\//.test(i.id||'')?fresh.get(i.id)||i.id:i.data||'/_blob/'+encodeURIComponent(i.id);
 const tf=(p={})=>`transform:translate(${+p.x||0}%,${+p.y||0}%) scale(${+p.s||1})`;
-const face=c=>{const i=(c.imgs||[])[0];return`<span class="face">${i?`<img src="${esc(src(i))}" alt="" style="${tf(i.f)}" loading="lazy">`:figure(c).replace('viewBox="0 0 400 760" role="img" aria-label="立ち絵が未登録の探索者"','viewBox="90 30 230 210" preserveAspectRatio="xMidYMin slice" aria-hidden="true"')}</span>`};
+const face=c=>{const i=(c.imgs||[])[0];return`<span class="face">${i?`<img src="${esc(src(i.h||i))}" alt="" style="${tf(i.f)}" loading="lazy" decoding="async">`:figure(c).replace('viewBox="0 0 400 760" role="img" aria-label="立ち絵が未登録の探索者"','viewBox="90 30 230 210" preserveAspectRatio="xMidYMin slice" aria-hidden="true"')}</span>`};
 
 /* ---------- シールの絵 ---------- */
 const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,Q=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,Ln=(d,c,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,E=(x,y,a,b,f,x2='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${x2}/>`;
@@ -506,10 +551,29 @@ const lkHt=c=>(c.sec||[]).filter(x=>x.d).map(x=>`<div class="lk" data-lk="${esc(
 /* ---------- 保存 ---------- */
 let SK=null,sel=-1,MD=null;
 let db=null,assets=null,all=PUB?.chars?PUB.chars.map(fix):[],cur=null,grp='',tab='prof',vi=0,base=false,ready=false;
-const LS='tansakusha-v1';
+const LS='tansakusha-v1',SID='site-info';
+const fixB=b=>{const q=b.sec,R=o=>o&&(o.f||o.id||o.data)?{...o.f?{f:o.f}:o.id?{id:o.id}:{data:o.data}}:null;return{id:String(b.id||uid()),t:String(b.t||''),it:(Array.isArray(b.it)?b.it:[]).map(i=>i.k==='l'?/^https?:\/\//i.test(i.u||'')&&{k:'l',t:String(i.t||''),u:i.u}:i.k==='i'&&(i.id||i.data||i.r)&&{k:'i',t:String(i.t||''),...i.r?{r:i.r}:i.id?{id:i.id}:{data:i.data}}).filter(Boolean),...q?.d?{sec:{s:q.s,n:+q.n,i:q.i,d:q.d,fs:(q.fs||[]).map(R).filter(Boolean)}}:{}}};
+const fixS=x=>{x=x&&typeof x==='object'?x:{};const S=k=>typeof x[k]==='string'?x[k]:'';return{name:S('name'),sub:S('sub'),items:S('items'),text:S('text'),links:S('links'),pl:S('pl'),kp:S('kp'),want:S('want'),wk:S('wk'),box:(Array.isArray(x.box)?x.box:[]).filter(b=>b&&b.t).map(fixB),plans:(Array.isArray(x.plans)?x.plans:[]).filter(p=>p&&p.t).map(p=>({id:String(p.id||uid()),t:String(p.t),ds:[...new Set((p.ds||[]).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)))].sort(),tm:p.tm||'',c:p.c||'',kp:p.kp?1:0,m:p.m||''})).filter(p=>p.ds.length)}};
+let SITE=fixS(PUB?.site);
+/* f は「いちばん新しい中身」を受け取って、直したものを返す */
+async function putSite(f,msg){if(ghOn)await db.site(f,msg);else{const n=fixS(f(copy(SITE)));if(db)await db.doc('chars/'+SID).set({site:n,at:Date.now()});else try{localStorage.setItem(LS+'-site',JSON.stringify(n))}catch(e){throw Error('この端末の保存容量がいっぱいです。')}SITE=n}draw()}
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(all))}catch(e){throw Error('この端末の保存容量がいっぱいです。画像を小さくしてください。')}};
-async function put(c){c=copy(c);c.at=Date.now();if(db)await db.doc('chars/'+c.id).set(c);else{const i=all.findIndex(x=>x.id===c.id);i<0?all.push(c):all[i]=c;saveLocal()}
+async function put(c){c=copy(c);c.at=Date.now();const oh=c.imgs?.[0]?.h?.id;try{await mkH(c)}catch(e){}if(oh&&!ghOn&&assets&&c.imgs[0].h?.id!==oh)assets.delete(oh).catch(()=>{});if(db)await db.doc('chars/'+c.id).set(c);else{const i=all.findIndex(x=>x.id===c.id);i<0?all.push(c):all[i]=c;saveLocal()}
  if(db){const i=all.findIndex(x=>x.id===c.id);i<0?all.push(c):all[i]=c}cur=c.id;grp='';vi=0;draw(true)}
+/* 顔の一覧に使う小さい画像。立ち絵か枠の合わせ方が変わったときだけ作り直す */
+const hKey=i=>[ik(i),+i.f?.s||1,Math.round(+i.f?.y||0)].join('|'),noH=c=>{const i=c.imgs?.[0];return!!i&&!i.r&&(i.id||i.data)&&(!i.h||i.hk!==hKey(i))};
+async function mkH(c){for(const i of(c.imgs||[]).slice(1)){delete i.h;delete i.hk}if(!noH(c))return false;const i=c.imgs[0],get=async u=>{const q=await fetch(u);if(!q.ok)throw Error();return q.blob()};let b;try{b=await get(src(i))}catch(e){if(!gh||!i.id)throw e;b=await get(`https://raw.githubusercontent.com/${gh.o}/${gh.r}/${gBr}/${i.id}`)}
+ const u=URL.createObjectURL(b);try{const m=await new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=()=>no(Error());m.src=u}),z=+i.f?.s||1,W=m.naturalWidth,H=m.naturalHeight,ch=H<W*1.1?H:Math.min(H,Math.ceil(W*Math.max(1.05,(1-(+i.f?.y||0)/100)/z*1.1))),k=Math.min(1,Math.min(840,276*Math.max(1,z)*Math.max(1,W/H))/W),v=document.createElement('canvas');v.width=Math.round(W*k);v.height=Math.round(ch*k);const g=v.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(m,0,0,W,ch,0,0,v.width,v.height);
+  const o=await new Promise(q=>v.toBlob(q,'image/webp',.85));if(!o)throw Error();i.h=ghOn?{id:stage(o,'img',EX[o.type]||'png')}:db&&assets?{id:(await assets.upload(o)).id}:{data:await asData(o)};i.hk=hKey(i);return true}finally{URL.revokeObjectURL(u)}}
+/* 前から登録されている子の分を、まとめて作る */
+let ltX=false;const ltN=()=>ro()||ltX?0:all.filter(noH).length;
+function ltBar(){const n=ltN();$('lt').hidden=!n||!!SK;if(n)$('ltT').textContent=`一覧の画像を小さくして、サイトを軽くできます（${n}人）`}
+$('ltN').onclick=()=>{ltX=true;ltBar()};
+$('ltY').onclick=async()=>{const b=$('ltY'),L=copy(all.filter(noH)),D_=[];let ng=0;b.disabled=$('ltN').disabled=true;
+ try{for(const[x,c]of L.entries()){$('ltT').textContent=`作っています（${x+1}/${L.length}）`;try{if(await mkH(c))D_.push(c)}catch(e){ng++}}
+  if(D_.length){$('ltT').textContent='保存しています…';const f=l=>{for(const c of D_){const i=c.imgs[0],t=l.find(y=>y.id===c.id)?.imgs?.[0];if(t&&ik(t)===ik(i)){t.h=i.h;t.hk=i.hk}}return l};
+   if(ghOn)await line(()=>commit('一覧用の小さい画像を追加',f));else{f(all);if(db)for(const c of D_){const t=all.find(y=>y.id===c.id);if(t)await db.doc('chars/'+t.id).set(copy(t))}else saveLocal()}}
+  if(ng)ltX=true;toast(ng?`${D_.length}人分を小さくしました。${ng}人分は画像を読み込めませんでした。`:'一覧の画像を小さくしました。');draw()}catch(x){toast('保存できませんでした。'+(x.message||''))}b.disabled=$('ltN').disabled=false;ltBar()};
 async function del(id){if(db)await db.doc('chars/'+id).delete();all=all.filter(c=>c.id!==id);if(!db)saveLocal();cur=null;draw(true)}
 const WAIT={id:'sample',sample:1,name:'読み込み中…',imgs:[],stats:{},vit:{},skills:[]};
 const list=()=>(all.length?all:[PUB?WAIT:SAMPLE]).slice().sort((a,b)=>(a.made||0)-(b.made||0));
@@ -533,15 +597,15 @@ function drawBody(c,go){
  const v=c.vit||{};let h='';
  if(tab==='prof'){const rw=(t,l)=>(l||[]).length?`<h3>${t}</h3><ul class="sc">${l.map(x=>`<li>${esc(x.n)}${x.m?`<small>${esc(x.m)}</small>`:''}</li>`).join('')}</ul>`:'';
   h=((c.info||[]).length?`<dl class="inf">${c.info.map(x=>`<div><dt>${esc(x.n)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>`:'')+(c.profile&&!(c.memo||'').includes(c.profile.trim())?`<p>${esc(c.profile)}</p>`:'')+(hasMo(c)?`<div style="margin-top:16px">${moHt(c)}</div>`:'')+(c.memo?`<h3>メモ</h3>${meHt(c.memo)}`:'')+rw('武器・防具',c.weapons)+rw('持ち物',c.items)+rw('魔導書・呪文・アーティファクト',c.arts)+rw('遭遇した超自然の存在',c.enc)+lkHt(c);
-  if(!h)h=ro()?'<p>プロフィールはまだありません。</p>':'<p>プロフィールはまだありません。右上の「編集」から書き込むか、いあきゃらのテキストを取り込んでください。</p>';if(!ro()&&!c.sample&&c.url)h+='<div><button class="lnk" id="bUpd">いあきゃらから更新</button></div>'}
+  if(!h)h=ro()?'<p>プロフィールはまだありません。</p>':'<p>プロフィールはまだありません。右上の「編集」から書き込むか、いあきゃらのテキストを取り込んでください。</p>';if(!ro()&&!c.sample)h+='<div><button class="lnk" id="bUpd">いあきゃらから更新</button></div>'}
  if(tab==='stat')h=`<div class="st">${radar(c)}<dl class="vit">${[['HP',v.HP],['MP',v.MP],['SAN',v.SAN],['DB',dbonus(c)],...(v.幸運!=null&&v.幸運!==''?[['幸運',v.幸運]]:[])].map(([k,x])=>`<div><dt>${k}</dt><dd>${esc(x===''||x==null?'–':x)}</dd></div>`).join('')}</dl></div>`;
  if(tab==='skill'){const s=(c.skills||[]).slice().sort((a,b)=>b.v-a.v),m=s.filter(k=>!isBase(k,c)),l=base?s:m;
   h=l.length||s.length?`<div class="sk">${l.map((k,i)=>`<div class="${k.v>=70?'hi':''}" style="--i:${Math.min(i,24)}"><span>${esc(k.n)}<b>${+k.v}</b></span><u style="--w:${Math.min(100,+k.v||0)}%"></u></div>`).join('')}</div>${s.length>m.length?`<button class="lnk" id="bBase">${base?'初期値の技能を隠す':`初期値の技能も見る（${s.length-m.length}）`}</button>`:''}`:'<p>技能はまだありません。</p>'}
  if(tab==='scn')h=(c.scenarios||[]).length?`<ul class="sc">${c.scenarios.map(s=>`<li>${esc(s.t)}${s.m?`<small>${esc(s.m)}</small>`:''}</li>`).join('')}</ul>`:'<p>通過済みのシナリオはまだありません。</p>';
- if(tab==='stat'||tab==='skill')h+=`${!ro()&&!c.sample&&c.url?'<button class="lnk" id="bUpd">いあきゃらから更新</button>':''}<button class="lnk" id="bKoma">駒データをコピー</button>`;
+ if(tab==='stat'||tab==='skill')h+=`${!ro()&&!c.sample?'<button class="lnk" id="bUpd">いあきゃらから更新</button>':''}<button class="lnk" id="bKoma">駒データをコピー</button>`;
  $('body').innerHTML=h;anim($('body'),go,'.vit div,.inf div,.sc li,.mt li','.vit dd,.sk b')}
 let sayT=0,last=-1;
-const setFig=(c,i)=>{$('fig').innerHTML=i?`<img src="${esc(src(i))}" alt="${esc(c.name)}の立ち絵" style="${tf(i.p)}">`:figure(c)};
+const setFig=(c,i)=>{const o=$('fig').firstElementChild;if(i&&o?.tagName==='IMG'&&!o.dataset.w&&o.getAttribute('src')===src(i)){o.alt=c.name+'の立ち絵';o.style=tf(i.p);return}$('fig').innerHTML=i?`<img src="${esc(src(i))}" alt="${esc(c.name)}の立ち絵" style="${tf(i.p)}">`:figure(c)};
 function hush(back=1){clearTimeout(sayT);if($('say').hidden)return;$('say').hidden=true;$('say').className='';if(back){const c=now();setFig(c,(c.imgs||[])[vi])}}
 /* 吹き出しの場所。立ち絵の透明な部分を読み取り、顔をよけて、絵にかぶりにくい所から選ぶ */
 const MQ=6,masks=new Map();let mLast=null;
@@ -574,21 +638,23 @@ function speak(){const c=now(),l=(c.lines||[]).filter(x=>x.t);if(!bOn&&c.bgm&&bS
  s.innerHTML='<span></span>';s.firstChild.textContent=x.t;place(s);
  clearTimeout(sayT);sayT=setTimeout(hush,Math.min(14000,4500+x.t.length*110))}
 $('say').onclick=speak;$('fig').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speak()}};
+let preT=0;
 function drawArt(c){const im=c.imgs||[];vi=Math.min(vi,Math.max(0,im.length-1));const i=im[vi];
- hush(0);setFig(c,i);for(const l of c.lines||[]){const m=im.find(x=>ik(x)===l.i);if(m&&m!==i){const p=new Image();p.src=src(m)}}
+ hush(0);setFig(c,i);clearTimeout(preT);preT=setTimeout(()=>{if(cur!==c.id)return;const S=new Set((c.lines||[]).map(l=>im.find(x=>ik(x)===l.i)).filter(m=>m&&m!==i).map(src));for(const u of S)new Image().src=u},1200);
  drawSt(c);
  $('vars').innerHTML=im.length>1?im.map((x,k)=>`<button data-v="${k}" aria-pressed="${k===vi}">${esc(x.l||'差分'+(k+1))}</button>`).join(''):''}
+let stripH='';
 function draw(anim_){
  const c=now(),l=shown(),r=document.documentElement.style,a=hex(c.c1,'#3f7fe8'),b=hex(c.c2,'#d8f21d');if(seenC!==c.id){OPEN.clear();seenC=c.id}if(cur!==c.id||anim_)last=-1;cur=c.id;
  r.setProperty('--c1',a);r.setProperty('--c2',b);r.setProperty('--on1',on(a));r.setProperty('--on2',on(b));
  $('no').textContent=String(l.indexOf(c)+1).padStart(2,'0');$('name').textContent=c.name||'名前未設定';$('ruby').textContent=c.ruby||'';$('ghost').textContent=c.roman||roma(c.ruby);
  $('quote').textContent=c.quote||'';$('quote').hidden=!c.quote;
- const u=iaUrl(c.url);$('meta').innerHTML=(c.job?`<span>${esc(c.job)}</span>`:'')+(bd(c)?`<span>${bd(c).join('/')} 生まれ</span>`:'')+(c.pl?`<span>PL：${esc(c.pl)}</span>`:'')+`<span class="k">${c.edition==='7'?'7版':'6版'}</span>`+(u?`<a href="${u}" target="_blank" rel="noopener">いあきゃら</a>`:'');
+ $('meta').innerHTML=(c.job?`<span>${esc(c.job)}</span>`:'')+(bd(c)?`<span>${bd(c).join('/')} 生まれ</span>`:'')+(c.pl?`<span>PL：${esc(c.pl)}</span>`:'')+`<span class="k">${c.edition==='7'?'7版':'6版'}</span>`;
  drawArt(c);drawBody(c,anim_);
- $('strip').innerHTML=l.map(x=>`<button data-c="${esc(x.id)}" aria-current="${x.id===c.id}" aria-label="${esc(x.name)}">${face(x)}</button>`).join('');
+ const sh=l.map(x=>`<button data-c="${esc(x.id)}" aria-label="${esc(x.name)}">${face(x)}</button>`).join('');if(stripH!==sh){stripH=sh;$('strip').innerHTML=sh}for(const b of $('strip').children)b.setAttribute('aria-current',String(b.dataset.c===c.id));ltBar();
  const gs=groups();
  $('rail').innerHTML=[['','全員',list().length],...gs.map(g=>[g,g,list().filter(x=>x.group===g).length])].map(([k,t,n])=>`<button data-g="${esc(k)}" aria-pressed="${grp===k}"><b>${n}</b>${esc(t)}</button>`).join('');
- $('bEdit').hidden=ro()||!!c.sample||page()!=='top';$('bSt').hidden=ro()||!!c.sample;$('bAdd').hidden=ro();drawCal();drawMot();bgm(c);
+ $('bEdit').hidden=ro()||!!c.sample||page()!=='top';$('bSt').hidden=ro()||!!c.sample;$('bAdd').hidden=ro();drawCal();drawMot();drawAbout();drawBx();bgm(c);
  const e=$('strip').querySelector('[aria-current=true]');if(e)$('strip').scrollLeft=e.offsetLeft-$('strip').clientWidth/2+46;
  if(anim_){const s=$('scene');s.classList.remove('go');void s.offsetWidth;s.classList.add('go')}}
 const pick=id=>{const c=list().find(x=>x.id===id);if(id===cur){if(!bOn&&c?.bgm){cue(c);bgm(c)}return}au.pause();cue(c);cur=id;vi=0;draw(true)};
@@ -637,8 +703,8 @@ addEventListener('pointerdown',e=>{if(!$('pVol').hidden&&!e.target.closest('#mus
 setVol();drawVol();
 
 /* ---------- 誕生日カレンダー ---------- */
-const page=()=>({'#birthday':'birthday','#motif':'motif'}[location.hash]||'top'),onCal=()=>page()==='birthday';
-let calK='',motK='';
+const page=()=>({'#birthday':'birthday','#motif':'motif','#about':'about','#scenario':'scenario'}[location.hash]||'top'),onCal=()=>page()==='birthday';
+let calK='',motK='',bo=false;try{bo=localStorage.getItem('soni-cal')==='1'}catch(e){}
 let cy=new Date().getFullYear(),cm=new Date().getMonth()+1;
 const occ=(y,m,d)=>new Date(y,m-1,m===2&&d===29&&new Date(y,2,0).getDate()<29?28:d);
 const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
@@ -655,25 +721,122 @@ function drawCal(){
  $('ms').innerHTML=MX.map((_,i)=>{const n=B.filter(x=>x.b[0]===i+1).length;return`<button data-m="${i+1}" class="${n?'has':''}" aria-pressed="${cm===i+1}" aria-label="${i+1}月、${n}人">${i+1}<i>${n?n+'人':'–'}</i></button>`}).join('');
  $('mh').innerHTML=`<h3><b>${cm}</b>月<span>${cy}</span></h3>${cy===t.getFullYear()&&cm===t.getMonth()+1?'':'<button data-now>今月</button>'}<button data-s="-1" aria-label="前の月">←</button><button data-s="1" aria-label="次の月">→</button>`;
  const M=B.filter(x=>x.b[0]===cm).sort((x,y)=>x.b[1]-y.b[1]),n=new Date(cy,cm,0).getDate();let g=[...'日月火水木金土'].map(w=>`<span class="wd">${w}</span>`).join('')+'<i></i>'.repeat(new Date(cy,cm-1,1).getDay());
- for(let d=1;d<=n;d++){const x=M.filter(q=>occ(cy,...q.b).getDate()===d),w=+new Date(cy,cm-1,d)===+t?' now':'';
-  if(!x.length){g+=`<div class="d${w}"><b>${d}</b></div>`;continue}const q=hex(x[0].c.c1,'#3f7fe8');
-  g+=`<button class="d${w}" style="--k:${q};--o:${on(q)}" ${x.length>1?'data-l':`data-o="${esc(x[0].c.id)}"`} aria-label="${d}日、${esc(x.map(y=>y.c.name).join('、'))}の誕生日"><b>${d}</b><span class="fs">${x.slice(0,2).map(y=>face(y.c)).join('')}</span>${x.length>2?`<span class="more">ほか${x.length-2}人</span>`:''}</button>`}
+ for(let d=1;d<=n;d++){const x=M.filter(q=>occ(cy,...q.b).getDate()===d),ky=`${cy}-${p2(cm)}-${p2(d)}`,P=bo?[]:SITE.plans.filter(p=>p.ds.includes(ky)),pt=P.slice(0,2).map(p=>`<span class="pl" style="${pCol(p)}">${esc(p.t)}</span>`).join('')+(P.length>2?`<span class="more">ほか${P.length-2}件</span>`:''),w=+new Date(cy,cm-1,d)===+t?' now':'';
+  if(!x.length){g+=P.length?`<button class="d${w}" data-pg="${esc(P[0].id)}" aria-label="${d}日、${esc(P.map(p=>p.t).join('、'))}の予定"><b>${d}</b>${pt}</button>`:ro()||bo?`<div class="d${w}"><b>${d}</b></div>`:`<button class="d${w}" data-pn="${ky}" aria-label="${d}日に予定を追加"><b>${d}</b></button>`;continue}const q=hex(x[0].c.c1,'#3f7fe8');
+  g+=`<button class="d${w}" style="--k:${q};--o:${on(q)}" ${P.length?`data-pg="${esc(P[0].id)}"`:x.length>1?'data-l':`data-o="${esc(x[0].c.id)}"`} aria-label="${d}日、${esc(x.map(y=>y.c.name).join('、'))}の誕生日${P.length?'、'+esc(P.map(p=>p.t).join('、'))+'の予定':''}"><b>${d}</b><span class="fs">${x.slice(0,2).map(y=>face(y.c)).join('')}</span>${x.length>2?`<span class="more">ほか${x.length-2}人</span>`:''}${pt}</button>`}
  $('gd').innerHTML=g;anim($('gd'),mv);if(mv)$('gd').querySelectorAll('.d').forEach((e,i)=>e.style.setProperty('--i',i));anim($('mh'),mv);
+ drawPl();
  $('bm').innerHTML=`<h4>${cm}月生まれ</h4>`+(M.length?M.map(x=>`<button class="go1" data-o="${esc(x.c.id)}">${face(x.c)}<span><b>${esc(x.c.name)}</b><small>${x.b[0]}月${x.b[1]}日${occ(cy,...x.b).getDate()!==x.b[1]?'（平年は28日に表示）':`（${'日月火水木金土'[occ(cy,...x.b).getDay()]}）`}</small></span><em style="font-family:var(--big);font-weight:900;font-size:15px">${left(x.n)}</em></button>`).join(''):'<p>この月に誕生日の探索者はいません。</p>');
  anim($('bm'),mv,'.go1');
  if($('bn').contains(document.activeElement))return;
  const N=ro()?[]:L.filter(c=>!bd(c)&&!c.sample);
  $('bn').hidden=!N.length&&!L[0].sample;
  $('bn').innerHTML=L[0].sample?(PUB?'':'<p>表示見本です。探索者を登録すると消えます。</p>'):`<h4>誕生日が未登録（${N.length}人）</h4>`+N.map((c,i)=>`<div class="no" data-n="${esc(c.id)}"><b>${esc(c.name)}</b><select id="nm${i}" aria-label="${esc(c.name)}の誕生月">${opt(12,0,'月')}</select><select id="nd${i}" aria-label="${esc(c.name)}の誕生日">${opt(31,0,'日')}</select><button class="pill dk" disabled>登録</button></div>`).join('')}
-addEventListener('hashchange',()=>{if(SK)stopSt();if(location.hash==='#edit')askKey();if(page()!=='top')OPEN.clear();draw(page()==='top');scrollTo(0,0)});
+addEventListener('hashchange',()=>{if(SK)stopSt();if(location.hash==='#edit')askKey();if(page()!=='top')OPEN.clear();bxShut();draw(page()==='top');scrollTo(0,0);if(bxGo){const g=bxGo;bxGo='';document.querySelector(`[data-b="${CSS.escape(g)}"]`)?.scrollIntoView({block:'start'})}});
 $('bn').onchange=e=>{const r=e.target.closest('.no'),[m,d]=r.querySelectorAll('select');r.querySelector('button').disabled=!bd({bday:m.value+'-'+d.value})};
 $('cal').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.o){cur=d.o;grp='';vi=0;cue(all.find(c=>c.id===d.o));location.hash='top';return}
+ if(d.bo){bo=d.bo==='1';try{localStorage.setItem('soni-cal',d.bo)}catch(x){}return drawCal()}
+ if(d.pn)return openPl({ds:[d.pn]});if('pn'in d)return openPl({});if(d.pe)return openPl(SITE.plans.find(p=>p.id===d.pe));if(d.pg){$('pln').querySelector(`[data-p="${CSS.escape(d.pg)}"]`)?.scrollIntoView({behavior:'smooth',block:'center'});return}if(d.ps){donePl(b,d.ps);return}
  if('l'in d){$('bm').scrollIntoView({behavior:'smooth',block:'center'});return}
  if(d.m)goM(+d.m);else if(d.s){cm+=+d.s;if(cm<1){cm=12;cy--}if(cm>12){cm=1;cy++}}else if('now'in d){cy=today().getFullYear();cm=today().getMonth()+1}
  const r=b.closest('.no');if(r){const c=all.find(x=>x.id===r.dataset.n),[m,q]=r.querySelectorAll('select');if(!c)return;b.disabled=true;b.textContent='保存中';b.blur();
   try{const v=m.value+'-'+q.value;await put({...copy(c),bday:v});goM(+m.value)}catch(x){b.disabled=false;b.textContent='もう一度';return}}
  drawCal()};
+
+/* ---------- 通過予定 ---------- */
+const dK=()=>{const t=today();return`${t.getFullYear()}-${p2(t.getMonth()+1)}-${p2(t.getDate())}`},dO=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)},pC=p=>all.find(c=>c.id===p.c),pCol=p=>{const c=pC(p),a=c?hex(c.c1,'#3f7fe8'):'#000000';return`--k:${a};--o:${on(a)}`};
+const wk=k=>'日月火水木金土'[dO(k).getDay()],dS=k=>`${+k.slice(5,7)}/${+k.slice(8)}`;
+function drawPl(){const T=dK(),up=[],old=[];for(const p of SITE.plans){const n=p.ds.find(d=>d>=T);if(n)up.push({p,d:n});else old.push({p,d:p.ds[p.ds.length-1]})}up.sort((a,b)=>a.d+(a.p.tm||'99')<b.d+(b.p.tm||'99')?-1:1);old.sort((a,b)=>a.d<b.d?1:-1);
+ const row=({p,d},x)=>{const c=pC(p),o=p.ds.filter(k=>k!==d&&(x||k>T)),y=d.slice(0,4)!==T.slice(0,4)?d.slice(0,4)+'年　':'',n=Math.round((dO(d)-today())/864e5);return`<div class="pr" data-p="${esc(p.id)}" style="${pCol(p)}"><time datetime="${d}"><b>${dS(d)}</b><small>${wk(d)}</small></time><div><h5>${p.kp?'<span class="tg">KP</span>':''}${esc(p.t)}</h5><p>${[y+(x?'':left(n)),p.tm?p.tm+'〜':'',c?esc(c.name):''].filter(Boolean).join('　')}</p>${o.length?`<p>ほかの日：${o.map(k=>`${dS(k)}（${wk(k)}）`).join('、')}</p>`:''}${p.m?`<p>${esc(p.m)}</p>`:''}</div>${ro()?'<span></span>':`<div class="ac"><button class="pill ln" data-pe="${esc(p.id)}">編集</button>${n<=0?`<button class="pill dk" data-ps="${esc(p.id)}">通過済みへ</button>`:''}</div>`}</div>`};
+ for(const b of $('sw').children)b.setAttribute('aria-pressed',String((b.dataset.bo==='1')===bo));$('pln').hidden=bo||ro()&&!up.length;$('pln').innerHTML=`<div class="bh"><h4>通過予定</h4>${ro()?'':'<button class="pill dk" data-pn="">予定を追加</button>'}</div>`+(up.length?up.map(x=>row(x)).join(''):'<p>これからの予定はありません。</p>')+(!ro()&&old.length?`<div class="bh" style="margin-top:22px"><h4>日が過ぎた予定</h4></div>`+old.map(x=>row(x,1)).join(''):'')}
+let PD=null,SD=null;
+function openPl(p){PD={id:'',t:'',ds:[],tm:'',c:'',kp:0,m:'',...copy(p||{})};if(!PD.ds.length)PD.ds=[''];pdDraw();if(!$('dPl').open)$('dPl').showModal()}
+function pdDraw(){$('pd').innerHTML=`<label class="f">シナリオ名<input id="p_t" value="${esc(PD.t)}" autocomplete="off"></label><div><b style="font-size:14px">日にち</b>${PD.ds.map((d,i)=>`<div class="dr"><input type="date" data-pd="${i}" value="${esc(d)}" aria-label="${i+1}つ目の日にち"><button data-px="${i}" ${PD.ds.length<2?'disabled style="opacity:.35"':''}>削除</button></div>`).join('')}<button class="pill ln" id="p_add" style="margin-top:10px">日にちを増やす</button></div><label class="f">開始時間（なくても大丈夫です）<input type="time" id="p_tm" value="${esc(PD.tm)}"></label><label class="f">参加のしかた<select id="p_kp"><option value="0">PL</option><option value="1"${PD.kp?' selected':''}>KP</option></select></label><label class="f">行く探索者<select id="p_c"><option value="">決めない・まだ登録していない</option>${all.slice().sort((a,b)=>(a.made||0)-(b.made||0)).map(c=>`<option value="${esc(c.id)}"${c.id===PD.c?' selected':''}>${esc(c.name)}</option>`).join('')}</select></label><label class="f">メモ<textarea id="p_m" rows="3">${esc(PD.m)}</textarea></label><p>書いた予定は、サイトを見る人にも見えます。</p><div id="pMsg" role="status"></div><div class="row"><button class="pill go" id="p_ok">保存する</button>${PD.id?'<button class="pill ln" id="p_del">この予定を消す</button>':''}</div>`}
+$('pd').oninput=e=>{const t=e.target;if(t.dataset.pd)PD.ds[t.dataset.pd]=t.value;else if(t.id==='p_kp')PD.kp=+t.value;else if(/^p_(t|tm|c|m)$/.test(t.id))PD[t.id.slice(2)]=t.value;snap()};
+const busy=async(b,f,box,lb)=>{const o=b.textContent;b.disabled=true;b.textContent=lb||'保存しています…';try{await f();return true}catch(x){b.disabled=false;b.textContent=o;if(box)box.innerHTML=`<div class="msg er">保存できませんでした。${esc(x.message||'')}</div>`;else toast('保存できませんでした。'+(x.message||''));return false}};
+$('pd').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const er=t=>$('pMsg').innerHTML=`<div class="msg er">${t}</div>`;
+ if(b.dataset.px){PD.ds.splice(b.dataset.px,1);pdDraw();return snap()}if(b.id==='p_add'){PD.ds.push('');pdDraw();return snap()}
+ if(b.id==='p_del'){if(b.dataset.y){const id=PD.id;if(await busy(b,()=>putSite(s=>({...s,plans:s.plans.filter(p=>p.id!==id)}),'予定を削除'),$('pMsg'),'消しています…'))$('dPl').close()}else{b.dataset.y=1;b.textContent='もう一度押すと消えます'}return}
+ if(b.id==='p_ok'){const n={...PD,t:PD.t.trim(),m:PD.m.trim(),ds:[...new Set(PD.ds.filter(Boolean))].sort(),id:PD.id||uid()};if(!n.t){er('シナリオ名を入れてください。');return $('p_t').focus()}if(!n.ds.length)return er('日にちを選んでください。');
+  if(await busy(b,()=>putSite(s=>{const i=s.plans.findIndex(p=>p.id===n.id);i<0?s.plans.push(n):s.plans[i]=n;return s},'予定を更新'),$('pMsg'))){$('dPl').close();const T=dK(),k=n.ds.find(d=>d>=T)||n.ds[0];cy=+k.slice(0,4);cm=+k.slice(5,7);drawCal()}}};
+$('dPl').addEventListener('close',()=>{PD=null;snap()});
+/* 予定を通過済みに移す。PLで探索者が決まっていれば、その子のシナリオ欄にも入れる */
+async function donePl(b,id){const p=SITE.plans.find(x=>x.id===id);if(!p)return;const c=p.kp?null:pC(p),k=p.kp?'kp':'pl';
+ if(await busy(b,async()=>{if(c&&!(c.scenarios||[]).some(s=>tK(s.t)===tK(p.t))){const o=cur;await put({...copy(c),scenarios:[...(c.scenarios||[]),{t:p.t,m:''}]});cur=o}
+  await putSite(s=>{if(!c&&!lines(s[k]).some(t=>tK(t)===tK(p.t)))s[k]=[...lines(s[k]),p.t].join('\n');s.plans=s.plans.filter(x=>x.id!==id);return s},'予定を通過済みに')},null,'移しています…'))toast(`「${p.t}」を通過済みに移しました。`)}
+
+/* ---------- 自己紹介と通過済みシナリオ ---------- */
+const lines=t=>(t||'').split('\n').map(x=>x.trim()).filter(Boolean),tK=t=>String(t||'').normalize('NFKC').replace(/^[『「]|[』」]$/g,'').replace(/[\s\uFE0E\uFE0F]/g,'').toLowerCase();
+function passed(S=SITE){const m=new Map(),g=t=>{const k=tK(t);if(!m.has(k))m.set(k,{t:t.trim(),cs:[],kp:0});return m.get(k)};
+ for(const c of all)for(const s of c.scenarios||[])if(s.t?.trim()){const x=g(s.t);if(!x.cs.includes(c))x.cs.push(c)}for(const t of lines(S.pl))g(t);for(const t of lines(S.kp))g(t).kp=1;return[...m.values()].sort((a,b)=>jaC.compare(a.t,b.t))}
+function drawAbout(){const o=page()==='about';$('about').hidden=!o;if(!o)return;const S=SITE,L=passed(),W=new Set(lines(S.wk).map(tK)),X=new Map(S.box.map(b=>[tK(b.t),b.id])),dn=new Set(L.map(x=>tK(x.t))),Q=lines(S.want).filter(t=>!dn.has(tK(t))),it=lines(S.items).map(l=>{const m=l.match(/^(.+?)\s*[：:]\s*(.*)$/);return m?[m[1],m[2]]:['',l]}),lk=lines(S.links).map(l=>{const m=l.match(/^(.*?)[\s：:]*(https?:\/\/\S+)$/);return m&&[m[1]||m[2].replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),m[2]]}).filter(Boolean),any=it.length||S.text.trim()||lk.length;
+ $('aN').textContent=S.name.trim()||'自己紹介';$('aS').textContent=S.sub;$('aS').hidden=!S.sub.trim();$('aE').innerHTML=ro()?'':'<button class="pill go" id="aEd">自己紹介を編集</button>';
+ $('aI').hidden=ro()&&!any;$('aI').innerHTML='<h3>プロフィール</h3>'+(it.length?`<dl class="ai">${it.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:'')+(S.text.trim()?`<p class="ax">${esc(S.text.trim())}</p>`:'')+(lk.length?`<div class="al">${lk.map(([t,u])=>`<a class="pill dk" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`:'')+(any?'':'<p class="ax">まだ書かれていません。上の「自己紹介を編集」から書き込めます。</p>');
+ $('aW').hidden=!Q.length&&ro();$('aW').innerHTML=`<h3>気になってるシナリオ<small>${Q.length}本</small></h3>`+(Q.length?`<ul class="ps">${Q.map(t=>`<li><b>${esc(t)}</b></li>`).join('')}</ul>`:'<p class="ax">まだありません。</p>');
+ $('aP').innerHTML=`<h3>通過済みシナリオ<small>${L.length}本</small></h3>`+(L.length?`<ul class="ps">${L.map(x=>`<li><b>${x.kp?'<span class="tg">KP</span>':''}${esc(x.t)}${W.has(tK(x.t))?'<span class="tg tw">KPしたい！</span>':''}</b>${x.cs.length||X.has(tK(x.t))?`<div class="pc">${x.cs.map(c=>`<button data-o="${esc(c.id)}">${esc(c.name)}</button>`).join('')}${X.has(tK(x.t))?`<button data-bx="${esc(X.get(tK(x.t)))}">ふせったー・イラスト</button>`:''}</div>`:''}</li>`).join('')}</ul>`:'<p class="ax">まだありません。</p>')}
+$('about').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='aEd')openSi(SITE);if(b.dataset.bx){bxGo=b.dataset.bx;location.hash='scenario'}if(b.dataset.o){cur=b.dataset.o;grp='';vi=0;cue(all.find(c=>c.id===cur));location.hash='top'}};
+function openSi(x){SD=copy(x);const I=(k,t,h='')=>`<label class="f">${t}<input id="s_${k}" value="${esc(SD[k])}" ${h}></label>`,X=(k,t,n,h)=>`<label class="f">${t}<textarea id="s_${k}" rows="${n}" placeholder="${h}">${esc(SD[k])}</textarea></label>`;
+ $('sd').innerHTML=`<p>書いた内容は、サイトを見る人にも見えます。空欄のところは表示されません。</p>${I('name','名前')}${I('sub','ひとこと')}${X('items','項目（1行に1つ、「項目：内容」の形）',6,'TRPG歴：3年&#10;遊べる時間：平日の夜&#10;好きな傾向：秘匿、ロスト可')}${X('text','自由に書くところ',6,'')}${X('links','リンク（1行に1つ、「名前 URL」の形）',3,'X https://x.com/…')}<h3>気になってるシナリオ</h3>${X('want','1行に1つ',5,'')}<p>通過済みになったものは、自動でこの欄に出なくなります。</p><h3>通過済みシナリオの追加</h3><p>探索者に登録したシナリオは自動で並びます。それ以外のものだけ、1行に1つ書いてください。</p>${X('pl','PLで通過したシナリオ',5,'')}${X('kp','KPで回したシナリオ',5,'')}<h3>KPしたい！の印</h3><p>選んだ通過済みシナリオに「KPしたい！」と出ます。</p><div id="sWk"></div><div id="sMsg" role="status"></div><button class="pill go" id="s_ok">保存する</button>`;wkDraw();if(!$('dSi').open)$('dSi').showModal()}
+function wkDraw(){const W=new Set(lines(SD.wk).map(tK)),L=passed(SD);$('sWk').innerHTML=L.map(x=>`<label class="ck"><input type="checkbox" data-wk="${esc(x.t)}"${W.has(tK(x.t))?' checked':''}><span>${esc(x.t)}</span></label>`).join('')||'<p>通過済みシナリオがまだありません。</p>'}
+$('sd').oninput=e=>{const t=e.target,w=t.dataset.wk;if(w!=null)SD.wk=[...lines(SD.wk).filter(x=>tK(x)!==tK(w)),...t.checked?[w]:[]].join('\n');else{SD[t.id.slice(2)]=t.value;if(/^s_(pl|kp)$/.test(t.id))wkDraw()}snap()};
+$('sd').onclick=async e=>{const b=e.target;if(b.id!=='s_ok')return;const{plans,box,...n}=SD;if(await busy(b,()=>putSite(s=>({...s,...n}),'自己紹介を更新'),$('sMsg')))$('dSi').close()};
+$('dSi').addEventListener('close',()=>{SD=null;snap()});
+
+/* ---------- シナリオの記録（ふせったーとイラスト） ---------- */
+/* 鍵つきの分は、文章もリンクも画像の中身も暗号化してから保存する。鍵なしの画像を先に送ることはない */
+let bxGo='',BX=null;const UNL=new Map();
+const bxShut=()=>{for(const o of UNL.values())for(const i of o.it)if(i.v)URL.revokeObjectURL(i.v);UNL.clear()};
+async function bxRaw(f){if(f.data)return f.data;const go=async u=>{const q=await fetch(u);if(!q.ok)throw Error('鍵つきのイラストを読み込めませんでした。');return q.text()};
+ if(!f.f)return go('/_blob/'+encodeURIComponent(f.id));try{return await go(fresh.get(f.f)||f.f)}catch(e){if(!gh)throw e;return go(`https://raw.githubusercontent.com/${gh.o}/${gh.r}/${gBr}/${f.f}`)}}
+const bxDec=async(f,k,y)=>{const j=JSON.parse(await bxRaw(f));return new Blob([await cs.decrypt({name:'AES-GCM',iv:frB(j.i)},k,frB(j.d))],{type:/^image\/(png|jpeg|webp|gif)$/.test(y)?y:'image/png'})};
+async function bxSeal(b,k){const i=crypto.getRandomValues(new Uint8Array(12)),o=new Blob([JSON.stringify({i:toB(i),d:(await asData(new Blob([await cs.encrypt({name:'AES-GCM',iv:i},k,await b.arrayBuffer())]))).split(',')[1]})],{type:'application/json'});
+ return ghOn?{f:stage(o,'sec','json')}:assets&&db?{id:(await assets.upload(o,{type:'application/json'})).id}:{data:await o.text()}}
+async function bxOpen(q,pw){const k=await lockKey(pw,frB(q.s),Math.min(+q.n||ITER,5e6));let t;try{t=new TextDecoder().decode(await cs.decrypt({name:'AES-GCM',iv:frB(q.i)},k,frB(q.d)))}catch(e){throw Error('パスワードが違います。')}
+ return{k,it:JSON.parse(t).map(i=>i.k==='i'?{...i,f:q.fs[i.x]}:i).filter(i=>i.k==='l'?/^https?:\/\//i.test(i.u):i.f)}}
+const bxIt=(l,id,z)=>{const a=l.map((i,x)=>[i,x]),L=a.filter(q=>q[0].k==='l'),I=a.filter(q=>q[0].k==='i');return(L.length?`<ul class="fl">${L.map(([i])=>`<li><a href="${esc(i.u)}" target="_blank" rel="noopener noreferrer">${esc(i.t||(/fusetter/i.test(i.u)?'ふせったー':i.u.replace(/^https?:\/\//,'')))}</a></li>`).join('')}</ul>`:'')+(I.length?`<div class="gl">${I.map(([i,x])=>`<figure><button data-im="${z}${x}" aria-label="${esc(i.t||'イラスト')}を大きく見る">${(z?i.v:1)?`<img src="${esc(z?i.v:src(i))}" alt="${esc(i.t||'イラスト')}" ${z?'':'loading="lazy"'}>`:''}</button>${i.t?`<figcaption>${esc(i.t)}</figcaption>`:''}</figure>`).join('')}</div>`:'')};
+const bxCard=b=>{const o=UNL.get(b.id);return`<header><h3>${esc(b.t)}</h3>${ro()?'':`<button class="pill" data-be="${esc(b.id)}">編集</button>`}</header><div class="in">${bxIt(b.it,b.id,'')}${b.sec?`<div class="bk"><b>現行・未通過の人は閲覧禁止</b>${o?bxIt(o.it,b.id,'s')+`<div><button class="lnk" data-bc="${esc(b.id)}">閉じる</button></div>`:`<form><input type="password" aria-label="${esc(b.t)}のパスワード" placeholder="パスワード" autocomplete="off" autocapitalize="off"><button class="pill dk">開く</button><span role="status"></span></form>`}</div>`:''}${!b.it.length&&!b.sec?'<p>まだ何も入っていません。</p>':''}</div>`};
+function drawBx(){const o=page()==='scenario';$('bxp').hidden=!o;if(!o)return;$('bxE').innerHTML=ro()?'':'<button class="pill go" id="bxN">シナリオを追加</button>';if($('bxs').contains(document.activeElement)&&document.activeElement.value)return;
+ $('bxs').innerHTML=SITE.box.slice().sort((a,b)=>jaC.compare(a.t,b.t)).map(b=>`<article class="bx" data-b="${esc(b.id)}">${bxCard(b)}</article>`).join('')||`<p>${ro()?'まだ記録はありません。':'まだ記録はありません。「シナリオを追加」から、ふせったーのリンクやイラストを入れられます。'}</p>`}
+const bxOne=id=>{const e=document.querySelector(`[data-b="${CSS.escape(id)}"]`),b=SITE.box.find(x=>x.id===id);if(e&&b)e.innerHTML=bxCard(b)};
+$('bxs').onsubmit=async e=>{e.preventDefault();const f=e.target,i=f.querySelector('input'),m=f.querySelector('span'),bt=f.querySelector('button'),id=f.closest('.bx').dataset.b,b=SITE.box.find(x=>x.id===id);if(!b?.sec||!i.value)return i.focus();bt.disabled=true;m.textContent='開いています…';
+ try{const o=await bxOpen(b.sec,i.value);if(page()!=='scenario')return;UNL.set(id,o);bxOne(id);for(const x of o.it)if(x.k==='i'){try{const u=URL.createObjectURL(await bxDec(x.f,o.k,x.y));if(UNL.get(id)!==o){URL.revokeObjectURL(u);return}x.v=u}catch(z){x.t=(x.t?x.t+'　':'')+'（読み込めませんでした）'}bxOne(id)}}catch(y){m.textContent=y.message;bt.disabled=false;i.select()}};
+$('bxp').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(b.id==='bxN')openBx();if(d.be)openBx(SITE.box.find(x=>x.id===d.be));if(d.bc){for(const i of UNL.get(d.bc)?.it||[])if(i.v)URL.revokeObjectURL(i.v);UNL.delete(d.bc);bxOne(d.bc)}
+ if(d.im){const id=b.closest('.bx').dataset.b,z=d.im[0]==='s',i=z?UNL.get(id)?.it[d.im.slice(1)]:SITE.box.find(x=>x.id===id)?.it[d.im];if(!i||z&&!i.v)return;$('imV').src=z?i.v:src(i);$('imV').alt=i.t||'イラスト';$('imC').textContent=i.t||'イラスト';$('dIm').showModal()}};
+$('dIm').addEventListener('close',()=>$('imV').removeAttribute('src'));
+/* 編集。k:鍵、fi:保存済みの暗号ファイル、b:選んだばかりの画像 */
+function openBx(b){BX={id:b?.id||'',t:b?.t||'',it:(b?copy(b.it):[]).map(i=>({...i,lk:false})),sec:b?.sec?copy(b.sec):null,o:null,pw:'',op:''};bxDraw();if(!$('dBx').open)$('dBx').showModal();$('bd_').scrollTop=0}
+const bxShow=i=>i.v||(i.b?i.v=URL.createObjectURL(i.b):i.fi?'':src(i));
+function bxDraw(){const sh=BX.sec&&!BX.o,ck=(i,x)=>`<div class="ft"><label class="ck"><input type="checkbox" data-xk="${x}"${i.lk?' checked':''}${sh?' disabled':''}>鍵をかける</label><button class="x" data-xd="${x}">削除</button></div>`,a=BX.it.map((i,x)=>[i,x]);
+ $('bd_').innerHTML=`<label class="f">シナリオ名<input id="b_t" list="bl_" value="${esc(BX.t)}" autocomplete="off"></label><datalist id="bl_">${passed().map(x=>`<option value="${esc(x.t)}">`).join('')}</datalist>
+${sh?`<div class="bi"><b>鍵つきの中身があります</b><p>見たり、足したり、消したりするには、今のパスワードで開いてください。開かなければ、そのまま残ります。</p><label class="f">今のパスワード<input id="b_o" type="password" autocomplete="off" autocapitalize="off"></label><div><button class="pill dk" id="b_ob">開いて編集</button></div><div id="b_om" role="status"></div></div>`:''}
+<h3>ふせったー</h3>${a.filter(q=>q[0].k==='l').map(([i,x])=>`<div class="bi"><label class="f">URL<input data-xu="${x}" value="${esc(i.u)}" inputmode="url" autocapitalize="off" placeholder="https://fusetter.com/tw/…"></label><label class="f">見出し（なくても大丈夫です）<input data-xt="${x}" value="${esc(i.t)}" placeholder="HO1の感想 など"></label>${ck(i,x)}</div>`).join('')}<div><button class="pill dk" id="b_l">ふせったーを足す</button></div>
+<h3>イラスト</h3>${a.filter(q=>q[0].k==='i').map(([i,x])=>`<div class="bi im1"><img src="${esc(bxShow(i))}" alt=""><div class="w1"><label class="f">説明（なくても大丈夫です）<input data-xt="${x}" value="${esc(i.t)}" placeholder="描いた人、場面など"></label>${ck(i,x)}</div></div>`).join('')}<div class="row"><label class="pill dk" for="b_f" tabindex="0">イラストを選ぶ</label><input type="file" id="b_f" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden></div>
+<div id="b_p"></div><p>鍵をかけていないものは、サイトを見る人全員に見えます。${PUB?'一度鍵なしで保存したものは、あとから鍵をかけてもGitHubの履歴に残ります。見せたくないものは、最初から鍵をかけてください。':''}</p><div id="b_m" role="status"></div><div class="row"><button class="pill go" id="b_ok">保存する</button>${BX.id?'<button class="pill ln" id="b_del">この記録を消す</button>':''}</div>`;bxPw()}
+function bxPw(){const n=BX.it.some(i=>i.lk),h=$('b_p');if(n&&!h.firstChild)h.innerHTML=`<label class="f">このシナリオのパスワード（何文字でも。長いほど破られにくくなります）<input id="b_pw" value="${esc(BX.pw)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p>忘れると、鍵をかけた中身は開けなくなります。</p>`;if(!n)h.innerHTML=''}
+$('bd_').oninput=e=>{const t=e.target,d=t.dataset;if(t.id==='b_t')BX.t=t.value;else if(t.id==='b_pw')BX.pw=t.value;else if(d.xu)BX.it[d.xu].u=t.value;else if(d.xt)BX.it[d.xt].t=t.value;else if(d.xk){BX.it[d.xk].lk=t.checked;bxPw()}};
+const bxLk=()=>!(BX.sec&&!BX.o)&&!!BX.it[BX.it.length-1]?.lk;
+$('bd_').onchange=async e=>{const t=e.target;if(t.id!=='b_f')return;const G=BX,fs=[...t.files],y=$('bd_').scrollTop,er=[];t.value='';for(const f of fs)try{const b=await small(f,1600);if(BX!==G)return;G.it.push({k:'i',t:'',b,lk:bxLk()})}catch(x){er.push(f.name)}if(BX!==G)return;bxDraw();$('bd_').scrollTop=y;if(er.length)$('b_m').innerHTML=`<div class="msg er">読み込めなかった画像があります：${esc(er.join('、'))}</div>`};
+$('bd_').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,G=BX,er=(t,f)=>{$('b_m').innerHTML=`<div class="msg er">${esc(t)}</div>`;f?.focus()},re=()=>{const y=$('bd_').scrollTop;bxDraw();$('bd_').scrollTop=y};
+ if(d.xd){BX.it.splice(d.xd,1);return re()}
+ if(b.id==='b_l'){BX.it.push({k:'l',t:'',u:'',lk:bxLk()});re();return $('bd_').querySelector(`[data-xu="${BX.it.length-1}"]`).focus()}
+ if(b.id==='b_ob'){const i=$('b_o');if(!i.value)return i.focus();b.disabled=true;$('b_om').textContent='開いています…';try{const pw=i.value,o=await bxOpen(G.sec,pw);if(BX!==G)return;const l=o.it.map(x=>x.k==='l'?{k:'l',t:x.t,u:x.u,lk:true}:{k:'i',t:x.t,y:x.y,fi:x.f,lk:true});G.o=o;G.pw=G.op=pw;G.it.push(...l);re();for(const x of l)if(x.fi){try{x.b=await bxDec(x.fi,o.k,x.y)}catch(z){continue}if(BX!==G)return;x.v=URL.createObjectURL(x.b);const q=$('bd_').querySelector(`[data-xt="${G.it.indexOf(x)}"]`)?.closest('.im1')?.querySelector('img');if(q)q.src=x.v}}catch(y){if(BX!==G)return;b.disabled=false;$('b_om').textContent=y.message}return}
+ if(b.id==='b_del'){if(!b.dataset.y){b.dataset.y=1;b.textContent='もう一度押すと消えます';return}const old=SITE.box.find(x=>x.id===G.id);if(await busy(b,()=>putSite(s=>({...s,box:s.box.filter(x=>x.id!==G.id)}),'シナリオの記録を削除'),$('b_m'),'消しています…')){bxTidy(old,null);$('dBx').close()}return}
+ if(b.id!=='b_ok')return;
+ const t=G.t.trim();if(!t)return er('シナリオ名を入れてください。',$('b_t'));
+ if(SITE.box.some(x=>x.id!==G.id&&tK(x.t)===tK(t)))return er('同じシナリオの記録がもうあります。そちらの「編集」から足してください。',$('b_t'));
+ const it=[];for(const[x,i]of G.it.entries()){if(i.k==='l'){if(!i.u.trim()&&!i.t.trim())continue;const m=i.u.match(/https?:\/\/[^\s「」]+/i);if(!m)return er('URLは https:// から始まる形で入れてください。',$('bd_').querySelector(`[data-xu="${x}"]`));it.push({...i,u:m[0]})}else it.push(i)}
+ const L=it.filter(i=>i.lk),O=it.filter(i=>!i.lk);if(L.length&&!G.pw)return er('パスワードを入れてください。',$('b_pw'));
+ const old=SITE.box.find(x=>x.id===G.id);let n;
+ if(await busy(b,async()=>{n={id:G.id||uid(),t,it:[]};const by=async i=>{if(i.b)return i.b;if(i.fi)return i.b=await bxDec(i.fi,G.o.k,i.y);const q=await fetch(src(i));if(!q.ok)throw Error('イラストを読み込めませんでした。');return q.blob()};
+  for(const i of O)if(i.k==='l')n.it.push({k:'l',t:i.t.trim(),u:i.u});else{const z={k:'i',t:i.t.trim()};if(i.b)Object.assign(z,i.up||={...assets&&db?{id:(await assets.upload(i.b)).id}:{data:await asData(i.b)}});else Object.assign(z,i.r?{r:i.r}:i.id?{id:i.id}:{data:i.data});n.it.push(z)}
+  if(G.sec&&!G.o)n.sec=G.sec;else if(L.length){const same=G.o&&G.pw===G.op,s=same?frB(G.sec.s):crypto.getRandomValues(new Uint8Array(16)),k=same?G.o.k:await lockKey(G.pw,s,ITER),fs=[],l=[];
+   for(const i of L)if(i.k==='l')l.push({k:'l',t:i.t.trim(),u:i.u});else{const f=same&&i.fi?i.fi:await bxSeal(await by(i),k);l.push({k:'i',t:i.t.trim(),y:i.y||(i.b||{}).type||'image/png',x:fs.push(f)-1})}
+   const v=crypto.getRandomValues(new Uint8Array(12));n.sec={s:toB(s),n:same?G.sec.n:ITER,i:toB(v),d:toB(await cs.encrypt({name:'AES-GCM',iv:v},k,new TextEncoder().encode(JSON.stringify(l)))),fs}}
+  await putSite(s=>{const i=s.box.findIndex(x=>x.id===n.id);i<0?s.box.push(n):s.box[i]=n;return s},'シナリオの記録を更新')},$('b_m'))){UNL.delete(n.id);bxTidy(old,n);$('dBx').close();drawBx()}};
+/* Claude側で、使わなくなった画像を片づける（GitHub側は保存のときに片づく） */
+function bxTidy(o,n){if(!o||ghOn||!assets)return;const I=b=>b?[...b.it.filter(i=>i.k==='i'&&i.id).map(i=>i.id),...(b.sec?.fs||[]).map(f=>f.id).filter(Boolean)]:[],k=new Set(I(n));for(const i of I(o))if(!k.has(i))assets.delete(i).catch(()=>{})}
+$('dBx').addEventListener('close',()=>{for(const i of BX?.it||[])if(i.v)URL.revokeObjectURL(i.v);BX=null;$('bd_').innerHTML=''});
 
 /* ---------- モチーフのページ ---------- */
 function drawMot(){
@@ -722,26 +885,23 @@ addEventListener('keydown',e=>{const t=SK?.[sel],d={ArrowLeft:[-1,0],ArrowRight:
 let target=null,got=null;
 const say=(t,er)=>$('iMsg').innerHTML=t?`<div class="msg${er?' er':''}">${esc(t)}</div>`:'';
 const blank=()=>({id:uid(),made:Date.now(),name:'',ruby:'',roman:'',job:'',flowers:[],motifs:[],stk:[],lines:[],pl:'',group:'',edition:'6',url:'',c1:'#3f7fe8',c2:'#d8f21d',quote:'',profile:'',memo:'',info:[],weapons:[],items:[],stats:{},vit:{},skills:[],scenarios:[],imgs:[],cmd:''});
-function openImp(c){$('ghBox').hidden=!ghOn;$('exBox').hidden=!!PUB;target=c||null;got=null;$('iUrl').value=c?.url||'';$('iData').value='';$('iFn').textContent='';$('impT').textContent=c?`${c.name}を更新`:'いあきゃらから追加';$('iBlank').hidden=!!c;check();$('dImp').showModal()}
+function openImp(c){$('ghBox').hidden=!ghOn;$('exBox').hidden=!!PUB;target=c||null;got=null;$('iData').value='';$('iFn').textContent='';$('impT').textContent=c?`${c.name}を更新`:'いあきゃらから追加';$('iBlank').hidden=!!c;check();$('dImp').showModal()}
 const forPub=p=>{if(!$('iPub').checked){delete p.memo;delete p.arts;delete p.enc;(p.scn||[]).forEach(x=>x.m='')}else if(p.memo)p.memo=noSpoil(p.memo)};
 $('iPub').onchange=()=>check();
 function check(){
- const inUrl=$('iUrl').value.trim();if(/^[\s\S]*\{\s*"/.test(inUrl)){$('iData').value=inUrl;$('iUrl').value=''}
- const p=parse($('iData').value);let u=iaUrl($('iUrl').value);got=null;
- if(p&&!p.error){got=p;if(ghOn)forPub(p);if(p.url&&!u){u=p.url;$('iUrl').value=u}}
- $('step').hidden=!u;if(u)$('iOpen').href=u;
- const same=target?null:same1(u),t=target||same;
+ const p=parse($('iData').value);got=null;
+ if(p&&!p.error){got=p;if(ghOn)forPub(p)}
+ const same=target?null:same1(got?.url),t=target||same;
  if(p?.error)say(p.error,1);
  else if(got){const s=ST.filter(k=>got.stats[k]!=null);$('iMsg').innerHTML=`<div class="pv"><b>${esc(got.name||t?.name||'名前なし')}</b><p>${got.edition}版　能力値 ${s.length}/8　技能 ${got.skills.length}件　HP ${esc(got.vit.HP??'–')}　MP ${esc(got.vit.MP??'–')}　SAN ${esc(got.vit.SAN??'–')}</p><p>基本情報 ${(got.info||[]).length}件　武器 ${(got.weapons||[]).length}件　持ち物 ${(got.items||[]).length}件　AFなど ${(got.arts||[]).length}件　通過シナリオ ${(got.scn||[]).length}件　メモ ${got.memo?got.memo.length+'文字':'なし'}</p>${got.memo||ghOn?'':'<p>この内容にはメモが入っていません。メモも入れるなら、いあきゃらのテキストの出力を貼り付けてください。</p>'}${s.length&&s.length<8?`<p>読み取れなかった能力値（${ST.filter(k=>!s.includes(k)).join('・')}）は、登録後の編集画面で入れてください。</p>`:''}${t?`<p>登録済みの「${esc(t.name)}」を、読み取れた項目だけ更新します。立ち絵・セリフ・プロフィールはそのままです。</p>`:''}</div>`}
- else if($('iUrl').value.trim()&&!u)say('いあきゃらのキャラクターのリンクではないようです。閲覧画面のURLを貼ってください。',1);
- else say(same?`このリンクは「${same.name}」で登録済みです。コピーした内容を貼ると更新できます。`:'');
- $('iSave').disabled=!(got||(u&&!t));$('iSave').textContent=got?(t?'この内容で更新':'この内容で登録'):'リンクだけで登録';snap()}
-$('iUrl').oninput=$('iData').oninput=check;
+ else say('');
+ $('iSave').disabled=!got;$('iSave').textContent=t&&got?'この内容で更新':'この内容で登録';snap()}
+$('iData').oninput=check;
 $('iFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('iFn').textContent=f.name;
  try{const b=await f.arrayBuffer();let t=new TextDecoder('utf-8').decode(b);if(t.includes('\uFFFD'))t=new TextDecoder('shift_jis').decode(b);$('iData').value=t.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');check()}catch(x){say('ファイルを読めませんでした。',1)}};
 const plainN=n=>String(n||'').normalize('NFKC').replace(/\s/g,'');
-const same1=u=>all.find(c=>u&&iaUrl(c.url)===u)||(!u&&got?.name?all.find(c=>plainN(c.name)===plainN(got.name)):null)||null;
-$('iSave').onclick=async()=>{const u=iaUrl($('iUrl').value)||got?.url||'',t=target||same1(iaUrl($('iUrl').value)||got?.url||''),c=t?copy(t):blank();if(!ghOn||$('iPub').checked)c.url=u||c.url;
+const same1=u=>all.find(c=>u&&iaUrl(c.url)===u)||(got?.name?all.find(c=>plainN(c.name)===plainN(got.name)):null)||null;
+$('iSave').onclick=async()=>{if(!got)return;const t=target||same1(got.url),c=t?copy(t):blank();
  if(got){if(!t){c.name=got.name||'';c.ruby=got.ruby||'';if(got.c1)c.c1=got.c1;}
   if(got.job&&!c.job)c.job=got.job;if(got.ruby&&!c.ruby)c.ruby=got.ruby;for(const k of['memo','info','weapons','items','arts','enc'])if(got[k])c[k]=got[k];
   if(got.scn){const o=[...(c.scenarios||[])];for(const x of got.scn){const y=o.find(z=>plainN(z.t)===plainN(x.t));if(y){if(x.m)y.m=x.m}else o.push(x)}c.scenarios=o}
@@ -796,7 +956,6 @@ ${D.bgm?`<label class="f">曲名<input id="e_bg" value="${esc(D.bgm.name)}"></la
 <label class="f">技能（1行に1つ、「目星 75」の形）<textarea id="e_sk" rows="7">${esc(skT())}</textarea></label>
 <h3>通過シナリオ</h3>${D.scenarios.map((s,i)=>`<div class="scn"><label class="f">タイトル<input id="st${i}" data-sn="${i}" data-w="t" value="${esc(s.t)}"></label><button data-rms="${i}" aria-label="このシナリオを消す">消す</button><label class="f" style="grid-column:1/-1">メモ（結果・後遺症・KPなど）<textarea id="sm${i}" data-sn="${i}" data-w="m" rows="2">${esc(s.m)}</textarea></label></div>`).join('')}
 <div><button class="pill ln" id="addS">シナリオを追加</button></div>
-<h3>いあきゃら</h3>${F('url','リンク','type="url"')}
 <div id="eMsg" role="status"></div><div class="row"><button class="pill go" id="eSave" style="flex:1">保存する</button>${all.some(c=>c.id===D.id)?'<button class="pill ln" id="eDel">この探索者を削除</button>':''}</div>`}
 const redraw=()=>{const y=$('ed').scrollTop;edDraw();$('ed').scrollTop=y;snap()};
 const num=v=>{v=v.normalize('NFKC').trim();return v===''||isNaN(v)?null:+v};
@@ -846,7 +1005,7 @@ $('ed').onclick=async e=>{const t=e.target,d=t.dataset;
   if(!bd(D))D.bday='';
   if(D.moT?.trim()&&!tpl(D.moT)){$('eMsg').innerHTML='<div class="msg er">モチーフの欄は「【モチーフ】」「【誕生花】」の見出しを付けて書いてください。</div>';$('e_mo').focus();return}
   delete D.moT;D.lines=D.lines.filter(l=>l.t.trim());for(const l of D.lines)if(l.i&&!D.imgs.some(m=>ik(m)===l.i))l.i='';
-  D.scenarios=D.scenarios.filter(s=>s.t.trim()||s.m.trim());D.url=iaUrl(D.url)||'';t.disabled=true;t.textContent='保存しています…';
+  D.scenarios=D.scenarios.filter(s=>s.t.trim()||s.m.trim());t.disabled=true;t.textContent='保存しています…';
   try{const keep=[];for(const[i,x]of D.sec.entries()){const o=SX.get(x.id);if(o){if(!o.tx.trim()&&!x.d)continue;if(!o.pw){const e=Error('鍵つきメモのパスワードを入れてください。');e.f='kp'+i;throw e}if(o.tx!==o.o||o.pw!==o.op||!x.d)Object.assign(x,await lock(o.tx,o.pw))}if(x.d)keep.push(x)}D.sec=keep}
   catch(x){t.disabled=false;t.textContent='保存する';$('eMsg').innerHTML=`<div class="msg er">${esc(x.message)}</div>`;if(x.f)$(x.f).focus();return}
   const ob=all.find(c=>c.id===D.id)?.bgm;
@@ -876,15 +1035,17 @@ async function buildPub(say){
  const q=await fetch('public.txt');if(!q.ok)throw Error('公開版のひな形を読み込めませんでした。');const T=await q.text();if(!T.includes('/*DATA*/null/*END*/'))throw Error('公開版のひな形が正しくありません。');
  const M=$('xM').value,raw=new Map(),files=[];let n=0;const key=i=>i.id||i.data,need=[];
  for(const c of L)for(const i of[...(c.imgs||[]),...(c.stk||[]).filter(t=>t.t==='img')])if(!raw.has(key(i))){raw.set(key(i),{r:'m'+(++n)});need.push(i)}
+ const box=$('xW').checked?copy(SITE.box):[];for(const i of boxI({box}).imgs)if(!raw.has(key(i))){raw.set(key(i),{r:'m'+(++n)});need.push(i)}
  for(const[x,i]of need.entries()){say(`画像を読み込んでいます（${x+1}/${need.length}）`);raw.get(key(i)).b=await loadB(i)}
  const ref=i=>({r:raw.get(key(i)).r}),chars=[];let g=0;
  for(const c of L){const o={};for(const k of['id','made','name','ruby','roman','job','pl','group','edition','c1','c2','quote','profile','bday','stats','vit','skills','info','weapons','items','motifs','flowers','lines'])if(c[k]!=null)o[k]=c[k];
   o.imgs=(c.imgs||[]).map(m=>({...ref(m),k:ik(m),l:m.l,p:m.p,f:m.f}));o.stk=(c.stk||[]).map(t=>{if(t.t!=='img')return t;const{id,data,...z}=t;return{...z,...ref(t)}});
-  o.scenarios=(c.scenarios||[]).map(s=>$('xS').checked?s:{t:s.t});if(M!=='0'&&c.memo)o.memo=M==='1'?noSpoil(c.memo):c.memo;if($('xA').checked){o.arts=c.arts;o.enc=c.enc}if($('xU').checked)o.url=c.url;if($('xK').checked&&c.sec?.length)o.sec=c.sec;
+  o.scenarios=(c.scenarios||[]).map(s=>$('xS').checked?s:{t:s.t});if(M!=='0'&&c.memo)o.memo=M==='1'?noSpoil(c.memo):c.memo;if($('xA').checked){o.arts=c.arts;o.enc=c.enc}if($('xK').checked&&c.sec?.length)o.sec=c.sec;
   if(c.bgm&&$('xB').checked){say('BGMを読み込んでいます');const b=c.bgm,f=`bgm-${++g}.${b.v?'mp4':'json'}`;let d;if(b.data)d=new Blob([JSON.stringify({name:b.name,data:b.data})]);else{const z=await fetch('/_blob/'+encodeURIComponent(b.id));if(!z.ok)throw Error('BGMを読み込めませんでした。');d=await z.blob()}files.push({f,d,t:'BGM「'+(b.name||'')+'」'});o.bgm={name:b.name,f,...b.v?{v:1}:{}}}
   chars.push(o)}
+ let sn=0;for(const b of box){b.it=b.it.map(i=>i.k==='i'?{k:'i',t:i.t,r:raw.get(key(i)).r}:i);if(b.sec)for(const[x,f]of b.sec.fs.entries()){say('鍵つきのイラストを読み込んでいます');const n=`sec-${++sn}.json`;files.push({f:n,d:new Blob([await bxRaw(f)]),t:'鍵つきのイラスト（暗号化したまま）'});b.sec.fs[x]={f:n}}}
  let html,cutd=false;for(const max of[1500,1100,800]){say('画像を整えています');const img={};for(const v of raw.values())img[v.r]=await asData(await small(v.b,max));
-  const D=JSON.stringify({chars,img}).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029'),nm=esc($('xT').value.trim()||'探索者名鑑');
+  const D=JSON.stringify({chars,img,site:{...$('xP').checked?{...SITE,plans:SITE.plans.map(p=>ids.includes(p.c)?p:{...p,c:''})}:{},box}}).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029'),nm=esc($('xT').value.trim()||'探索者名鑑');
   html=new Blob([page1(T,D,nm)],{type:'text/html'});if(html.size<24e6)break;cutd=true}
  return{files:[{f:'index.html',d:html,t:'サイト本体（文章と画像）'},...files],cutd}}
 $('xGo').onclick=async()=>{const b=$('xGo'),say=t=>$('xO').innerHTML=`<p>${esc(t)}</p>`;b.disabled=true;xF=[];
@@ -907,29 +1068,30 @@ async function api(path,o={}){let q;try{q=await fetch(`https://api.github.com/re
  return o.raw?q.text():q.json()}
 const EX={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif'};
 function stage(b,dir,ext){const f=`${dir}/${uid()}.${ext}`;staged.set(f,b);fresh.set(f,URL.createObjectURL(b));return f}
-const refs=l=>{const z=new Set();for(const c of l){for(const i of[...(c.imgs||[]),...(c.stk||[])])if(/^img\//.test(i.id||''))z.add(i.id);if(c.bgm?.f)z.add(c.bgm.f)}return z};
+const boxI=S=>({imgs:(S?.box||[]).flatMap(b=>b.it.filter(i=>i.k==='i'))});
+const refs=(l,S)=>{const z=new Set();for(const b of S?.box||[])for(const f of b.sec?.fs||[])if(f.f)z.add(f.f);l=[...l,boxI(S)];for(const c of l){for(const i of[...(c.imgs||[]),...(c.stk||[]),...(c.imgs||[]).map(m=>m.h||{})])if(/^img\//.test(i.id||''))z.add(i.id);if(c.bgm?.f)z.add(c.bgm.f)}return z};
 const unpack=i=>{const d=PUB.img[i.r],m=d.match(/^data:([^;,]*)[^,]*,/);return[new Blob([Uint8Array.from(atob(d.slice(m[0].length)),c=>c.charCodeAt(0))],{type:m[1]}),EX[m[1]]||'png']};
 const moved=new Map();
 /* 書き出したときの埋め込み画像を、1枚ずつのファイルに直す */
 const settle=l=>{for(const c of l)for(const i of[...(c.imgs||[]),...(c.stk||[])])if(i.r){if(!moved.has(i.r))moved.set(i.r,stage(unpack(i)[0],'img',unpack(i)[1]));i.id=moved.get(i.r);delete i.r}};
 const b64=async b=>(await asData(b)).split(',')[1],sent=new Map();
-async function commit(msg,change,again){
+async function commit(msg,change,chS,again){
  const head=(await api('/git/ref/heads/'+gBr)).object.sha,base=(await api('/git/commits/'+head)).tree.sha,T=(await api(`/git/trees/${base}?recursive=1`)).tree,at=p=>T.find(x=>x.path===p&&x.type==='blob');
  const df=at('data.json'),full=!!PUB.chars;if(!at('index.html'))throw Error('リポジトリに index.html が見つかりません。');
- const old=full||!df?all:JSON.parse(await api('/git/blobs/'+df.sha,{raw:1})).chars,had=refs(old),next=change(old.slice());settle(next);const use=refs(next),tree=[];
+ const now_=full||!df?{chars:all,site:SITE}:JSON.parse(await api('/git/blobs/'+df.sha,{raw:1})),site=fixS(chS?chS(fixS(now_.site)):now_.site),old=now_.chars,had=refs(old,fixS(now_.site)),next=change(old.slice());settle([...next,boxI(site)]);const use=refs(next,site),tree=[];
  for(const f of use)if(!at(f)){const b=staged.get(f);if(!b)continue;if(!sent.has(f))sent.set(f,(await api('/git/blobs',{m:'POST',b:{content:await b64(b),encoding:'base64'}})).sha);tree.push({path:f,mode:'100644',type:'blob',sha:sent.get(f)})}
  for(const f of had)if(!use.has(f)&&at(f))tree.push({path:f,mode:'100644',type:'blob',sha:null});
- tree.push({path:'data.json',mode:'100644',type:'blob',content:JSON.stringify({chars:next})});
+ tree.push({path:'data.json',mode:'100644',type:'blob',content:JSON.stringify({chars:next,site})});
  if(full){const h=await api('/git/blobs/'+at('index.html').sha,{raw:1}),i=h.indexOf('const PUB='),j=h.indexOf(';\n',i);if(i<0||j<0)throw Error('index.html の形が違うため、保存できませんでした。もう一度書き出したファイルを入れてください。');tree.push({path:'index.html',mode:'100644',type:'blob',content:h.slice(0,i)+'const PUB={"gh":1}'+h.slice(j)})}
  try{const t=await api('/git/trees',{m:'POST',b:{base_tree:base,tree}}),c=await api('/git/commits',{m:'POST',b:{message:msg,tree:t.sha,parents:[head]}});await api('/git/refs/heads/'+gBr,{m:'PATCH',b:{sha:c.sha}})}
- catch(e){if((e.st===409||e.st===422)&&!again)return commit(msg,change,1);throw e}
- for(const f of use)staged.delete(f);if(full)delete PUB.chars;all=next.map(c=>fix(copy(c)));toast('保存しました。ほかの人の画面には1〜2分で反映されます。')}
+ catch(e){if((e.st===409||e.st===422)&&!again)return commit(msg,change,chS,1);throw e}
+ for(const f of use)staged.delete(f);if(full)delete PUB.chars;all=next.map(c=>fix(copy(c)));SITE=site;toast('保存しました。ほかの人の画面には1〜2分で反映されます。')}
 let gq=Promise.resolve();const line=f=>gq=gq.catch(()=>{}).then(f);
-const ghDb={doc:p=>{const id=p.split('/')[1];return{set:c=>line(()=>commit('探索者を更新: '+(c.name||''),l=>{const i=l.findIndex(x=>x.id===id);i<0?l.push(c):l[i]=c;return l})),delete:()=>line(()=>commit('探索者を削除',l=>l.filter(x=>x.id!==id)))}}};
+const ghDb={site:(f,m)=>line(()=>commit(m,l=>l,f)),doc:p=>{const id=p.split('/')[1];return{set:c=>line(()=>commit('探索者を更新: '+(c.name||''),l=>{const i=l.findIndex(x=>x.id===id);i<0?l.push(c):l[i]=c;return l})),delete:()=>line(()=>commit('探索者を削除',l=>l.filter(x=>x.id!==id)))}}};
 const ghAs={upload:async f=>{const b=await small(f,1600);return{id:stage(b,'img',EX[b.type]||'png')}},delete:async()=>{}};
 async function enter(t){gT=t;const i=await api('');gBr=i.default_branch||'main';if(i.permissions&&!i.permissions.push)throw Error('この鍵の持ち主は、このリポジトリを編集できません。');
- if(!PUB.chars){const h=(await api('/git/ref/heads/'+gBr)).object.sha,T=(await api(`/git/trees/${h}?recursive=1`)).tree.find(x=>x.path==='data.json');all=T?JSON.parse(await api('/git/blobs/'+T.sha,{raw:1})).chars.map(fix):[]}
- ghOn=true;db=ghDb;assets=ghAs;draw(true)}
+ if(!PUB.chars){const h=(await api('/git/ref/heads/'+gBr)).object.sha,T=(await api(`/git/trees/${h}?recursive=1`)).tree.find(x=>x.path==='data.json');const j=T?JSON.parse(await api('/git/blobs/'+T.sha,{raw:1})):{chars:[]};all=j.chars.map(fix);SITE=fixS(j.site)}
+ ghOn=true;db=ghDb;assets=ghAs;draw(ld)}
 function askKey(){if(!gh){toast('GitHub Pagesで公開したサイトでだけ使えます。');return}if(ghOn){toast('もう編集できる状態です。');location.hash='top';return}
  $('gR').textContent=gh.r;$('gA').href=`https://github.com/settings/personal-access-tokens/new?name=${encodeURIComponent('site-edit '+gh.r).slice(0,40)}&target_name=${encodeURIComponent(gh.o)}&expires_in=90&contents=write`;$('gT').value='';$('gM').innerHTML='';if(!$('dGh').open)$('dGh').showModal()}
 $('gS').onclick=async()=>{const t=$('gT').value.trim(),b=$('gS');if(!t)return $('gT').focus();b.disabled=true;$('gM').innerHTML='<p>確かめています</p>';
@@ -939,19 +1101,20 @@ $('bOut').onclick=()=>{try{localStorage.removeItem(GK)}catch(e){}location.hash='
 /* 入れたばかりの画像は公開まで少しかかるので、その間はGitHubから直接読む */
 addEventListener('error',e=>{const i=e.target;if(gh&&i?.tagName==='IMG'&&!i.dataset.w){const m=(i.getAttribute('src')||'').match(/^img\/.+/);if(m){i.dataset.w=1;i.src=`https://raw.githubusercontent.com/${gh.o}/${gh.r}/${gBr}/${m[0]}`}}},true);
 async function bootPub(){let k='';try{k=GK&&localStorage.getItem(GK)||''}catch(e){}
+ const show=PUB.chars?Promise.resolve(true):fetch('data.json?'+Date.now(),{cache:'no-store'}).then(async q=>{if(!q.ok)throw Error();const j=await q.json();if(ghOn)return true;all=j.chars.map(fix);SITE=fixS(j.site);if(!all.length)WAIT.name='まだ探索者がいません';draw(true);done();return true}).catch(()=>false);
  if(k)try{await enter(k);if(location.hash==='#edit')location.hash='top';return}catch(x){gT='';toast(x.message+(x.st===401?' URLの最後に #edit を付けて開くと、新しい鍵を入れられます。':''),9000)}
- if(!PUB.chars)try{const q=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!q.ok)throw Error();all=(await q.json()).chars.map(fix);if(!all.length)WAIT.name='まだ探索者がいません';draw(true)}catch(e){WAIT.name='読み込めませんでした';draw()}
+ if(!await show){WAIT.name='読み込めませんでした';draw()}
  if(location.hash==='#edit')askKey()}
 
 /* ---------- 起動 ---------- */
 const hot=self.claude?.hot;
-function snap(){hot?.snapshot?.(()=>({cur,tab,cy,cm,SK,MD:$('dMo').open?MD:null,D:$('dEd').open?D:null,I:$('dImp').open?{u:$('iUrl').value,d:$('iData').value,t:target?.id}:null}))}
-const start=s=>{s=s||{};if(s.cur)cur=s.cur;if(s.tab)tab=s.tab;if(s.cm){cm=s.cm;cy=s.cy}if(s.D)openEd(s.D);else if(s.MD)reMD=s.MD;else if(s.I){openImp();$('iUrl').value=s.I.u||'';$('iData').value=s.I.d||'';restoreT=s.I.t;check()}if(s.SK)reSK=s.SK;draw()};
+function snap(){hot?.snapshot?.(()=>({cur,tab,cy,cm,SK,PD:$('dPl').open?PD:null,SD:$('dSi').open?SD:null,MD:$('dMo').open?MD:null,D:$('dEd').open?D:null,I:$('dImp').open?{d:$('iData').value,t:target?.id}:null}))}
+const start=s=>{s=s||{};if(s.cur)cur=s.cur;if(s.tab)tab=s.tab;if(s.cm){cm=s.cm;cy=s.cy}if(s.D)openEd(s.D);else if(s.MD)reMD=s.MD;else if(s.I){openImp();$('iData').value=s.I.d||'';restoreT=s.I.t;check()}if(s.SK)reSK=s.SK;if(s.PD)openPl(s.PD);if(s.SD)openSi(s.SD);draw()};
 let restoreT=null,reSK=null,reMD=null;
-const local=()=>{if(PUB)return;try{all=(JSON.parse(localStorage.getItem(LS))||[]).map(fix)}catch(e){all=[]}draw();done()};
+const local=()=>{if(PUB)return;try{all=(JSON.parse(localStorage.getItem(LS))||[]).map(fix)}catch(e){all=[]}try{SITE=fixS(JSON.parse(localStorage.getItem(LS+'-site')))}catch(e){}draw();done()};
 draw();
 /* 中身と最初の立ち絵がそろうまで、レコードの画面を出しておく */
-let ld=true;function done(){if(!ld)return;ld=false;const i=$('fig').querySelector('img'),z=()=>$('load').classList.add('off');if(!i||i.complete)return z();i.addEventListener('load',z,{once:true});i.addEventListener('error',z,{once:true});setTimeout(z,3000)}
+let ld=true;function done(){if(!ld)return;ld=false;const i=$('fig').querySelector('img'),z=()=>{const e=$('load');if(!e||e.classList.contains('off'))return;e.classList.add('off');setTimeout(()=>e.remove(),500)};if(!i||i.complete)return z();i.addEventListener('load',z,{once:true});i.addEventListener('error',z,{once:true});setTimeout(z,3000)}
 if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
 (async()=>{
  if(PUB){if(PUB.chars)done();try{await bootPub()}finally{done()}return}
@@ -962,7 +1125,7 @@ if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
  try{db=await claude.use('db');assets=await claude.use('assets')}catch(e){}
  clearTimeout(bt);$('bAdd').disabled=false;
  if(!db)return local();
- db.collection('chars').onSnapshot(q=>{const first=!ready;ready=true;all=q.docs.map(d=>fix({...copy(d.data()),id:d.id||d.data().id}));if(restoreT){target=all.find(c=>c.id===restoreT)||null;restoreT=null;if($('dImp').open)check()}draw(first);if(reMD){const m=reMD;reMD=null;openMo(m)}if(reSK){const l=reSK;reSK=null;if(all.some(c=>c.id===cur))startSt(l)}done()},()=>done());
+ db.collection('chars').onSnapshot(q=>{const first=!ready;ready=true;const W=q.docs.find(d=>d.id===SID);SITE=fixS(W&&copy(W.data()).site);all=q.docs.filter(d=>d.id!==SID).map(d=>fix({...copy(d.data()),id:d.id||d.data().id}));if(restoreT){target=all.find(c=>c.id===restoreT)||null;restoreT=null;if($('dImp').open)check()}draw(first);if(reMD){const m=reMD;reMD=null;openMo(m)}if(reSK){const l=reSK;reSK=null;if(all.some(c=>c.id===cur))startSt(l)}done()},()=>done());
 })();
 self.__parse=parse;self.__isBase=isBase;self.__roma=roma;
 }
